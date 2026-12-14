@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_seat.tscn" id="1_seat"]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.16, 0.16, 0.15, 1)
+roughness = 0.42
+metallic = 0.55
+
+[sub_resource type="StandardMaterial3D" id="BenchWood"]
+albedo_color = Color(0.52, 0.32, 0.16, 1)
+roughness = 0.67
+
+[sub_resource type="StandardMaterial3D" id="BenchWoodAlt"]
+albedo_color = Color(0.48, 0.29, 0.14, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Steel")
+size = Vector3(0.055, 0.4, 0.055)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Steel")
+size = Vector3(0.08, 0.08, 0.53)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Steel")
+size = Vector3(0.055, 0.56, 0.055)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Steel")
+size = Vector3(0.09, 0.06, 0.49)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Steel")
+size = Vector3(1.4, 0.045, 0.045)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("BenchWood")
+size = Vector3(1.52, 0.108, 0.052)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("BenchWoodAlt")
+size = Vector3(1.52, 0.108, 0.052)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(1.52, 0.39, 0.06)
+
+[node name="CampusBench" type="Node3D"]
+
+[node name="LeftFrontLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.2, -0.18)
+mesh = SubResource("Mesh_1")
+
+[node name="LeftRearLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.2, 0.19)
+mesh = SubResource("Mesh_1")
+
+[node name="LeftUnderSeat" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.39, 0)
+mesh = SubResource("Mesh_2")
+
+[node name="LeftBackPost" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.69, 0.235)
+mesh = SubResource("Mesh_3")
+
+[node name="LeftFloorFoot" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 0.035, 0)
+mesh = SubResource("Mesh_4")
+
+[node name="RightFrontLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.2, -0.18)
+mesh = SubResource("Mesh_1")
+
+[node name="RightRearLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.2, 0.19)
+mesh = SubResource("Mesh_1")
+
+[node name="RightUnderSeat" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.39, 0)
+mesh = SubResource("Mesh_2")
+
+[node name="RightBackPost" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.69, 0.235)
+mesh = SubResource("Mesh_3")
+
+[node name="RightFloorFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.035, 0)
+mesh = SubResource("Mesh_4")
+
+[node name="CrossBrace" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 0.17)
+mesh = SubResource("Mesh_5")
+
+[node name="BackSlat0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.65, 0.255)
+mesh = SubResource("Mesh_6")
+
+[node name="BackSlat1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.78, 0.255)
+mesh = SubResource("Mesh_7")
+
+[node name="BackSlat2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 0.255)
+mesh = SubResource("Mesh_6")
+
+[node name="BackCollision" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.77, 0.255)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackCollision"]
+shape = SubResource("Shape_1")
+
+[node name="SeatLeft" parent="." instance=ExtResource("1_seat")]
+position = Vector3(-0.38, 0, 0)
+
+[node name="SeatRight" parent="." instance=ExtResource("1_seat")]
+position = Vector3(0.38, 0, 0)

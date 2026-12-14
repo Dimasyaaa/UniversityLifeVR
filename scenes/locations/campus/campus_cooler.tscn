@@ -1,0 +1,401 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campus/campus_cooler.gd" id="1_cooler"]
+[ext_resource type="Script" path="res://scripts/campus/handle_hint.gd" id="2_hint"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/campus/water_pour.wav" id="3_water_audio"]
+
+[sub_resource type="StandardMaterial3D" id="Housing"]
+albedo_color = Color(0.91, 0.91, 0.86, 1)
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.22, 0.25, 0.26, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Panel"]
+albedo_color = Color(0.72, 0.76, 0.76, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Bottle"]
+albedo_color = Color(0.30, 0.63, 0.82, 1)
+roughness = 0.19
+
+[sub_resource type="StandardMaterial3D" id="BottleRib"]
+albedo_color = Color(0.24, 0.53, 0.74, 1)
+roughness = 0.26
+
+[sub_resource type="StandardMaterial3D" id="Button"]
+albedo_color = Color(0.16, 0.48, 0.77, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.40, 0.78, 0.91, 1)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Feet"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BaseMesh"]
+material = SubResource("Trim")
+size = Vector3(0.39, 0.06, 0.39)
+
+[sub_resource type="BoxMesh" id="CabinetMesh"]
+material = SubResource("Housing")
+size = Vector3(0.36, 0.72, 0.35)
+
+[sub_resource type="BoxMesh" id="DoorPanelMesh"]
+material = SubResource("Panel")
+size = Vector3(0.31, 0.59, 0.015)
+
+[sub_resource type="BoxMesh" id="DoorHandleMesh"]
+material = SubResource("Trim")
+size = Vector3(0.085, 0.014, 0.018)
+
+[sub_resource type="BoxMesh" id="DispenserBackMesh"]
+material = SubResource("Housing")
+size = Vector3(0.36, 0.32, 0.12)
+
+[sub_resource type="BoxMesh" id="DispenserInsetMesh"]
+material = SubResource("Trim")
+size = Vector3(0.3, 0.29, 0.015)
+
+[sub_resource type="BoxMesh" id="TrayMesh"]
+material = SubResource("Trim")
+size = Vector3(0.36, 0.035, 0.35)
+
+[sub_resource type="BoxMesh" id="TrayGroove0Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove1Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove2Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove3Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove4Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove5Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TrayGroove6Mesh"]
+material = SubResource("Panel")
+size = Vector3(0.014, 0.005, 0.17)
+
+[sub_resource type="BoxMesh" id="TopMesh"]
+material = SubResource("Housing")
+size = Vector3(0.36, 0.15, 0.35)
+
+[sub_resource type="BoxMesh" id="ControlPanelMesh"]
+material = SubResource("Panel")
+size = Vector3(0.32, 0.095, 0.018)
+
+[sub_resource type="BoxMesh" id="ColdButtonMesh"]
+material = SubResource("Button")
+size = Vector3(0.12, 0.053, 0.023)
+
+[sub_resource type="CylinderMesh" id="SpoutMesh"]
+material = SubResource("Trim")
+top_radius = 0.021
+bottom_radius = 0.015
+height = 0.065
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleSeatMesh"]
+material = SubResource("Trim")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.035
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleNeckMesh"]
+material = SubResource("BottleRib")
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.075
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleShoulderMesh"]
+material = SubResource("Bottle")
+top_radius = 0.139
+bottom_radius = 0.055
+height = 0.115
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleBodyMesh"]
+material = SubResource("Bottle")
+top_radius = 0.139
+bottom_radius = 0.139
+height = 0.31
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleTopMesh"]
+material = SubResource("Bottle")
+top_radius = 0.116
+bottom_radius = 0.139
+height = 0.045
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleRib0Mesh"]
+material = SubResource("BottleRib")
+top_radius = 0.144
+bottom_radius = 0.144
+height = 0.014
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleRib1Mesh"]
+material = SubResource("BottleRib")
+top_radius = 0.144
+bottom_radius = 0.144
+height = 0.014
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleRib2Mesh"]
+material = SubResource("BottleRib")
+top_radius = 0.144
+bottom_radius = 0.144
+height = 0.014
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BottleRib3Mesh"]
+material = SubResource("BottleRib")
+top_radius = 0.144
+bottom_radius = 0.144
+height = 0.014
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="BottleLabelMesh"]
+material = SubResource("Panel")
+size = Vector3(0.14, 0.082, 0.008)
+
+[sub_resource type="CylinderMesh" id="WaterStreamMesh"]
+material = SubResource("Water")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.065
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BaseShape"]
+size = Vector3(0.39, 0.06, 0.39)
+
+[sub_resource type="BoxShape3D" id="CabinetShape"]
+size = Vector3(0.36, 0.72, 0.35)
+
+[sub_resource type="BoxShape3D" id="TrayShape"]
+size = Vector3(0.36, 0.035, 0.35)
+
+[sub_resource type="BoxShape3D" id="BackShape"]
+size = Vector3(0.36, 0.32, 0.12)
+
+[sub_resource type="BoxShape3D" id="HeadShape"]
+size = Vector3(0.36, 0.15, 0.35)
+
+[sub_resource type="BoxShape3D" id="BottleShape"]
+size = Vector3(0.29, 0.55, 0.29)
+
+[sub_resource type="BoxShape3D" id="ButtonShape"]
+size = Vector3(0.15, 0.09, 0.06)
+
+[node name="CampusCooler" type="Node3D"]
+script = ExtResource("1_cooler")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("BaseMesh")
+
+[node name="Cabinet" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.42, 0)
+mesh = SubResource("CabinetMesh")
+
+[node name="DoorPanel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.42, 0.18)
+mesh = SubResource("DoorPanelMesh")
+
+[node name="DoorHandle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.66, 0.196)
+mesh = SubResource("DoorHandleMesh")
+
+[node name="DispenserBack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.94, -0.115)
+mesh = SubResource("DispenserBackMesh")
+
+[node name="DispenserInset" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.94, -0.047)
+mesh = SubResource("DispenserInsetMesh")
+
+[node name="Tray" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.7975, 0)
+mesh = SubResource("TrayMesh")
+
+[node name="TrayGroove0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.105, 0.818, 0.065)
+mesh = SubResource("TrayGroove0Mesh")
+
+[node name="TrayGroove1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.06999999999999999, 0.818, 0.065)
+mesh = SubResource("TrayGroove1Mesh")
+
+[node name="TrayGroove2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.03499999999999999, 0.818, 0.065)
+mesh = SubResource("TrayGroove2Mesh")
+
+[node name="TrayGroove3" type="MeshInstance3D" parent="."]
+position = Vector3(1.3877787807814457e-17, 0.818, 0.065)
+mesh = SubResource("TrayGroove3Mesh")
+
+[node name="TrayGroove4" type="MeshInstance3D" parent="."]
+position = Vector3(0.03500000000000002, 0.818, 0.065)
+mesh = SubResource("TrayGroove4Mesh")
+
+[node name="TrayGroove5" type="MeshInstance3D" parent="."]
+position = Vector3(0.07000000000000002, 0.818, 0.065)
+mesh = SubResource("TrayGroove5Mesh")
+
+[node name="TrayGroove6" type="MeshInstance3D" parent="."]
+position = Vector3(0.10500000000000002, 0.818, 0.065)
+mesh = SubResource("TrayGroove6Mesh")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.115, 0)
+mesh = SubResource("TopMesh")
+
+[node name="ControlPanel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.115, 0.18)
+mesh = SubResource("ControlPanelMesh")
+
+[node name="ColdButton" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.115, 0.2)
+mesh = SubResource("ColdButtonMesh")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.0075, 0.08)
+mesh = SubResource("SpoutMesh")
+
+[node name="BottleSeat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2075, 0)
+mesh = SubResource("BottleSeatMesh")
+
+[node name="BottleNeck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2525, 0)
+mesh = SubResource("BottleNeckMesh")
+
+[node name="BottleShoulder" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.3475, 0)
+mesh = SubResource("BottleShoulderMesh")
+
+[node name="BottleBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("BottleBodyMesh")
+
+[node name="BottleTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.7375, 0)
+mesh = SubResource("BottleTopMesh")
+
+[node name="BottleRib0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.43, 0)
+mesh = SubResource("BottleRib0Mesh")
+
+[node name="BottleRib1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.505, 0)
+mesh = SubResource("BottleRib1Mesh")
+
+[node name="BottleRib2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.5799999999999998, 0)
+mesh = SubResource("BottleRib2Mesh")
+
+[node name="BottleRib3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6549999999999998, 0)
+mesh = SubResource("BottleRib3Mesh")
+
+[node name="BottleLabel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.555, 0.139)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="WaterStream" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0.08)
+visible = false
+mesh = SubResource("WaterStreamMesh")
+
+[node name="WaterSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.95, 0.08)
+stream = ExtResource("3_water_audio")
+volume_db = -22.0
+unit_size = 0.8
+max_distance = 3.0
+
+[node name="Brand" type="Label3D" parent="."]
+position = Vector3(0, 1.555, 0.145)
+pixel_size = 0.00075
+font_size = 24
+outline_size = 0
+modulate = Color(0.1, 0.3, 0.45, 1)
+text = "AQUA"
+
+[node name="ButtonLegend" type="Label3D" parent="."]
+position = Vector3(0, 1.115, 0.213)
+pixel_size = 0.00065
+font_size = 24
+outline_size = 0
+text = "ВОДА"
+
+[node name="CupSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.866, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="BaseCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.045, 0)
+shape = SubResource("BaseShape")
+
+[node name="CabinetCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("CabinetShape")
+
+[node name="TrayCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.7975, 0)
+shape = SubResource("TrayShape")
+
+[node name="BackCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.94, -0.115)
+shape = SubResource("BackShape")
+
+[node name="HeadCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.115, 0)
+shape = SubResource("HeadShape")
+
+[node name="BottleCollision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.48, 0)
+shape = SubResource("BottleShape")
+
+[node name="ButtonInteraction" type="StaticBody3D" parent="." groups=["interactable"]]
+position = Vector3(0, 1.115, 0.205)
+script = ExtResource("2_hint")
+handle_mesh_path = NodePath("../ColdButton")
+proximity_distance = 1.0
+highlight_color = Color(0.4, 0.8, 1, 1)
+
+[node name="ButtonCollision" type="CollisionShape3D" parent="ButtonInteraction"]
+position = Vector3(0, 0, 0.015)
+shape = SubResource("ButtonShape")

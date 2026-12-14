@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/campus/evacuation_plan.png" id="1_plan"]
+
+[sub_resource type="StandardMaterial3D" id="FrameMaterial"]
+albedo_color = Color(0.24, 0.27, 0.25, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="PlanMaterial"]
+albedo_texture = ExtResource("1_plan")
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="FrameMesh"]
+material = SubResource("FrameMaterial")
+size = Vector3(1.04, 0.86, 0.035)
+
+[sub_resource type="QuadMesh" id="PlanMesh"]
+material = SubResource("PlanMaterial")
+size = Vector2(1.0, 0.816667)
+
+[node name="CampusEvacuationPlan" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.0175)
+mesh = SubResource("FrameMesh")
+
+[node name="Plan" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.036)
+mesh = SubResource("PlanMesh")

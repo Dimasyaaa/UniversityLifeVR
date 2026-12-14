@@ -1,0 +1,330 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campus/campus_entrance.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="WoodGrainRamp"]
+offsets = PackedFloat32Array(0, 0.37, 0.7, 1)
+colors = PackedColorArray(0.26, 0.13, 0.06, 1, 0.44, 0.23, 0.10, 1, 0.57, 0.34, 0.17, 1, 0.71, 0.45, 0.23, 1)
+
+[sub_resource type="FastNoiseLite" id="WoodNoise"]
+frequency = 0.11
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="WoodTexture"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("WoodNoise")
+color_ramp = SubResource("WoodGrainRamp")
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.63
+albedo_texture = SubResource("WoodTexture")
+uv1_scale = Vector3(5, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.25, 0.14, 0.085, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Wall"]
+albedo_color = Color(0.9, 0.84, 0.72, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Lower"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Middle"]
+albedo_color = Color(0.72, 0.6, 0.44, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.55, 0.76, 0.78, 0.32)
+roughness = 0.17
+transparency = 1
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.58, 0.56, 0.49, 1)
+roughness = 0.28
+metallic = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Sign"]
+albedo_color = Color(0.21, 0.15, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Wall")
+size = Vector3(1.2, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(1.2, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Lower")
+size = Vector3(1.2, 1.12, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Middle")
+size = Vector3(1.2, 0.68, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Frame")
+size = Vector3(0.085, 2.34, 0.22)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(0.8, 2.26, 0.085)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Wood")
+size = Vector3(0.78, 0.98, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Glass")
+size = Vector3(0.63, 1.1, 0.024)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Frame")
+size = Vector3(0.072, 2.26, 0.085)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Frame")
+size = Vector3(0.73, 0.078, 0.085)
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Metal")
+size = Vector3(0.055, 0.034, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Metal")
+size = Vector3(0.035, 0.28, 0.035)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
+material = SubResource("Metal")
+size = Vector3(0.67, 0.15, 0.022)
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Wall")
+size = Vector3(1.6, 0.68, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(1.6, 0.68, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Frame")
+size = Vector3(1.75, 0.1, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Sign")
+size = Vector3(1.55, 0.38, 0.055)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(1.76, 2.3, 1.65)
+
+[node name="CampusEntrance" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="LeftSidelightStructure" type="StaticBody3D" parent="."]
+position = Vector3(-1.4, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftSidelightStructure"]
+mesh = SubResource("Mesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftSidelightStructure"]
+shape = SubResource("Shape_1")
+
+[node name="LeftWoodCladding" type="MeshInstance3D" parent="."]
+position = Vector3(-1.4, 0.56, 0.108)
+mesh = SubResource("Mesh_2")
+
+[node name="LeftTanBand" type="MeshInstance3D" parent="."]
+position = Vector3(-1.4, 1.46, 0.108)
+mesh = SubResource("Mesh_3")
+
+[node name="LeftJamb" type="MeshInstance3D" parent="."]
+position = Vector3(-0.84, 1.17, 0.02)
+mesh = SubResource("Mesh_4")
+
+[node name="LeftLeaf" type="AnimatableBody3D" parent="." groups=["interactable"]]
+position = Vector3(-0.4, 1.13, 0.13)
+sync_to_physics = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftLeaf"]
+shape = SubResource("Shape_2")
+
+[node name="BottomWood" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0, -0.64, 0)
+mesh = SubResource("Mesh_5")
+
+[node name="GlassPane" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0, 0.43, 0)
+mesh = SubResource("Mesh_6")
+
+[node name="VerticalFrameL" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(-0.363, 0, 0)
+mesh = SubResource("Mesh_7")
+
+[node name="GlassRailL" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0, -0.15499999999999997, 0)
+mesh = SubResource("Mesh_8")
+
+[node name="HandleMountRearLow" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, -0.12, -0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="HandleMountFrontLow" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, -0.12, 0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="VerticalFrameR" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.363, 0, 0)
+mesh = SubResource("Mesh_7")
+
+[node name="GlassRailR" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0, 1.015, 0)
+mesh = SubResource("Mesh_8")
+
+[node name="HandleMountRearHigh" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, 0.12, -0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="HandleMountFrontHigh" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, 0.12, 0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="PullHandleRear" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, 0, -0.1)
+mesh = SubResource("Mesh_10")
+
+[node name="PullHandleFront" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0.25, 0, 0.1)
+mesh = SubResource("Mesh_10")
+
+[node name="KickPlate" type="MeshInstance3D" parent="LeftLeaf"]
+position = Vector3(0, -1.02, 0.045)
+mesh = SubResource("Mesh_11")
+
+[node name="RightSidelightStructure" type="StaticBody3D" parent="."]
+position = Vector3(1.4, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightSidelightStructure"]
+mesh = SubResource("Mesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSidelightStructure"]
+shape = SubResource("Shape_1")
+
+[node name="RightWoodCladding" type="MeshInstance3D" parent="."]
+position = Vector3(1.4, 0.56, 0.108)
+mesh = SubResource("Mesh_2")
+
+[node name="RightTanBand" type="MeshInstance3D" parent="."]
+position = Vector3(1.4, 1.46, 0.108)
+mesh = SubResource("Mesh_3")
+
+[node name="RightJamb" type="MeshInstance3D" parent="."]
+position = Vector3(0.84, 1.17, 0.02)
+mesh = SubResource("Mesh_4")
+
+[node name="RightLeaf" type="AnimatableBody3D" parent="." groups=["interactable"]]
+position = Vector3(0.4, 1.13, 0.13)
+sync_to_physics = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightLeaf"]
+shape = SubResource("Shape_2")
+
+[node name="BottomWood" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0, -0.64, 0)
+mesh = SubResource("Mesh_5")
+
+[node name="GlassPane" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0, 0.43, 0)
+mesh = SubResource("Mesh_6")
+
+[node name="VerticalFrameL" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.363, 0, 0)
+mesh = SubResource("Mesh_7")
+
+[node name="GlassRailL" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0, -0.15499999999999997, 0)
+mesh = SubResource("Mesh_8")
+
+[node name="HandleMountRearLow" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, -0.12, -0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="HandleMountFrontLow" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, -0.12, 0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="VerticalFrameR" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0.363, 0, 0)
+mesh = SubResource("Mesh_7")
+
+[node name="GlassRailR" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0, 1.015, 0)
+mesh = SubResource("Mesh_8")
+
+[node name="HandleMountRearHigh" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, 0.12, -0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="HandleMountFrontHigh" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, 0.12, 0.065)
+mesh = SubResource("Mesh_9")
+
+[node name="PullHandleRear" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, 0, -0.1)
+mesh = SubResource("Mesh_10")
+
+[node name="PullHandleFront" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(-0.25, 0, 0.1)
+mesh = SubResource("Mesh_10")
+
+[node name="KickPlate" type="MeshInstance3D" parent="RightLeaf"]
+position = Vector3(0, -1.02, 0.045)
+mesh = SubResource("Mesh_11")
+
+[node name="Header" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.66, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Header"]
+mesh = SubResource("Mesh_12")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Header"]
+shape = SubResource("Shape_3")
+
+[node name="HeaderTrim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.29, 0.065)
+mesh = SubResource("Mesh_13")
+
+[node name="SignBoard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.67, 0.125)
+mesh = SubResource("Mesh_14")
+
+[node name="EntranceLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.67, 0.158)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.002
+font_size = 42
+outline_size = 0
+modulate = Color(1, 1, 1, 1)
+text = "УНИВЕРСИТЕТ\nВХОД"
+
+[node name="Instruction" type="Label3D" parent="."]
+position = Vector3(0, 2.38, 0.17)
+rotation_degrees = Vector3(0, 0, 0)
+pixel_size = 0.002
+font_size = 23
+outline_size = 0
+modulate = Color(0.22, 0.13, 0.08, 1)
+text = "Возьмитесь за ручку и нажмите курок"
+
+[node name="PassageSensor" type="Area3D" parent="."]
+position = Vector3(0, 1.15, 0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PassageSensor"]
+shape = SubResource("Shape_4")

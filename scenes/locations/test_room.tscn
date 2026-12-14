@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/test_cube.tscn" id="1_cube"]
-[ext_resource type="PackedScene" path="res://scenes/objects/location_exit.tscn" id="2_exit"]
+[ext_resource type="Script" path="res://scripts/campus/test_room.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/campus/handle_hint.gd" id="3_handle_hint"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -16,10 +17,10 @@ roughness = 1.0
 
 [sub_resource type="BoxMesh" id="Mesh_floor"]
 material = SubResource("Material_floor")
-size = Vector3(10, 0.2, 10)
+size = Vector3(8, 0.2, 8)
 
 [sub_resource type="BoxShape3D" id="Shape_floor"]
-size = Vector3(10, 0.2, 10)
+size = Vector3(8, 0.2, 8)
 
 [sub_resource type="StandardMaterial3D" id="Material_red"]
 albedo_color = Color(0.8, 0.18, 0.14, 1)
@@ -73,7 +74,57 @@ size = Vector3(0.05, 0.02, 0.65)
 [sub_resource type="BoxMesh" id="Mesh_arrow_tip"]
 size = Vector3(0.05, 0.02, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="WallColor"]
+albedo_color = Color(0.82, 0.85, 0.87, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ExitColor"]
+albedo_color = Color(0.23, 0.31, 0.36, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="HandleColor"]
+albedo_color = Color(0.54, 0.55, 0.56, 1)
+metallic = 0.55
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="WallMesh"]
+material = SubResource("WallColor")
+size = Vector3(8.2, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="WallShape"]
+size = Vector3(8.2, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("WallColor")
+size = Vector3(8, 0.15, 8)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(8, 0.15, 8)
+
+[sub_resource type="BoxMesh" id="ExitMesh"]
+material = SubResource("ExitColor")
+size = Vector3(1.15, 2.12, 0.10)
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(1.15, 2.12, 0.10)
+
+[sub_resource type="BoxMesh" id="ExitHandleMesh"]
+material = SubResource("HandleColor")
+size = Vector3(0.18, 0.05, 0.10)
+
+[sub_resource type="BoxShape3D" id="ExitHandleShape"]
+size = Vector3(0.23, 0.16, 0.16)
+
+[sub_resource type="BoxMesh" id="BoardMesh"]
+material = SubResource("ExitColor")
+size = Vector3(3.8, 0.48, 0.045)
+
+[sub_resource type="BoxMesh" id="ExitSignMesh"]
+material = SubResource("WallColor")
+size = Vector3(0.84, 0.18, 0.024)
+
 [node name="TestRoom" type="Node3D"]
+script = ExtResource("2_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_room")
@@ -93,7 +144,7 @@ mesh = SubResource("Mesh_floor")
 shape = SubResource("Shape_floor")
 
 [node name="RedLandmark" type="StaticBody3D" parent="."]
-position = Vector3(-2, 0.5, -2)
+position = Vector3(-2.4, 0.5, -2.25)
 
 [node name="Mesh" type="MeshInstance3D" parent="RedLandmark"]
 mesh = SubResource("Mesh_red")
@@ -110,7 +161,7 @@ outline_size = 8
 text = "RED"
 
 [node name="BlueLandmark" type="StaticBody3D" parent="."]
-position = Vector3(1.5, 0.5, -3.5)
+position = Vector3(2.4, 0.5, -2.25)
 
 [node name="Mesh" type="MeshInstance3D" parent="BlueLandmark"]
 mesh = SubResource("Mesh_blue")
@@ -127,7 +178,7 @@ outline_size = 8
 text = "BLUE"
 
 [node name="CubeStand" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.55, -1.3)
+position = Vector3(-2.3, 0.55, 0.1)
 
 [node name="Mesh" type="MeshInstance3D" parent="CubeStand"]
 mesh = SubResource("Mesh_stand")
@@ -136,22 +187,10 @@ mesh = SubResource("Mesh_stand")
 shape = SubResource("Shape_stand")
 
 [node name="TestCube" parent="." instance=ExtResource("1_cube")]
-position = Vector3(0, 1.23, -1.3)
-
-[node name="TransitionTo_TestRoom" parent="." instance=ExtResource("2_exit")]
-position = Vector3(1.6, 0, -2.1)
-target_location = &"test_room"
-target_spawn = &"Spawn_Second"
-
-[node name="TransitionTo_Transport" parent="." instance=ExtResource("2_exit")]
-position = Vector3(-3, 0, 1.5)
-target_location = &"transport"
-target_spawn = &"Spawn_FromDorm"
-
-[node name="Label" parent="TransitionTo_Transport" index="5"]
-text = "Двор общежития"
+position = Vector3(-2.3, 1.23, 0.1)
 
 [node name="Spawn_Default" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.55)
 
 [node name="Disc" type="MeshInstance3D" parent="Spawn_Default"]
 position = Vector3(0, 0.012, 0)
@@ -182,7 +221,7 @@ pixel_size = 0.005
 font_size = 48
 outline_size = 8
 modulate = Color(0.2, 0.85, 0.4, 1)
-text = "Кампус: временная заглушка\nTestRoom — модуль кампуса ещё не подключён"
+text = "Временная тестовая локация\nНастоящий модуль ещё не подключён"
 
 [node name="Spawn_Second" type="Marker3D" parent="."]
 position = Vector3(3, 0, -3)
@@ -218,3 +257,103 @@ font_size = 48
 outline_size = 8
 modulate = Color(1, 0.7, 0.15, 1)
 text = "B"
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, -4.1)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall"]
+mesh = SubResource("WallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("WallShape")
+
+[node name="FrontWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, 4.1)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWall"]
+mesh = SubResource("WallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWall"]
+shape = SubResource("WallShape")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-4.1, 1.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("WallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(4.1, 1.5, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("WallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("WallShape")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.075, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="DestinationBoard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.68, -3.95)
+mesh = SubResource("BoardMesh")
+
+[node name="DestinationTitle" type="Label3D" parent="."]
+position = Vector3(0, 2.69, -3.922)
+pixel_size = 0.0026
+font_size = 52
+outline_size = 0
+text = "Тестовая комната"
+
+[node name="TestCaption" type="Label3D" parent="."]
+position = Vector3(0, 2.29, -3.9)
+pixel_size = 0.0025
+font_size = 36
+outline_size = 0
+modulate = Color(0.15, 0.22, 0.27, 1)
+text = "Тестовая локация"
+
+[node name="ExitDoor" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.06, -3.85)
+
+[node name="Mesh" type="MeshInstance3D" parent="ExitDoor"]
+mesh = SubResource("ExitMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor"]
+shape = SubResource("ExitShape")
+
+[node name="ExitHandle" type="StaticBody3D" parent="ExitDoor" groups=["interactable"]]
+position = Vector3(0.39, -0.02, 0.10)
+script = ExtResource("3_handle_hint")
+handle_mesh_path = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="ExitDoor/ExitHandle"]
+mesh = SubResource("ExitHandleMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDoor/ExitHandle"]
+shape = SubResource("ExitHandleShape")
+
+[node name="ExitSignPlate" type="MeshInstance3D" parent="ExitDoor"]
+position = Vector3(0, 0.62, 0.063)
+mesh = SubResource("ExitSignMesh")
+
+[node name="ExitSign" type="Label3D" parent="ExitDoor"]
+position = Vector3(0, 0.62, 0.077)
+pixel_size = 0.0019
+font_size = 32
+outline_size = 0
+modulate = Color(0.15, 0.22, 0.27, 1)
+text = "Выход в коридор"

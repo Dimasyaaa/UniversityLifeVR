@@ -55,8 +55,8 @@ rotation_degrees = Vector3(0, -135, 0)
 position = Vector3(10.55, 0.08, 5.5)
 rotation_degrees = Vector3(0, -90, 0)
 monitoring = false
-target_location = &"test_room"
-target_spawn = &"Spawn_Default"
+target_location = &"campus"
+target_spawn = &"Spawn_FromTransport"
 
 [node name="CollisionShape3D" parent="TransitionTo_TestRoom" index="0"]
 position = Vector3(0, 1.25, 0)

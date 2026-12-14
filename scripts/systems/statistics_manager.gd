@@ -29,6 +29,8 @@ func get_money_earned() -> int:
 
 
 func get_location_visit_count(location_id: StringName) -> int:
+	if SceneManager.is_technical_location(location_id):
+		return 0
 	return _location_visits.get(location_id, 0)
 
 
@@ -39,6 +41,8 @@ func get_visited_location_ids() -> Array[StringName]:
 
 
 func get_location_time_seconds(location_id: StringName) -> float:
+	if SceneManager.is_technical_location(location_id):
+		return 0.0
 	var total: float = _location_time_seconds.get(location_id, 0.0)
 	if location_id == _last_location_id and location_id != &"":
 		total += TimeManager.get_total_seconds() - _location_entered_at
@@ -48,7 +52,7 @@ func get_location_time_seconds(location_id: StringName) -> float:
 func get_save_data() -> Dictionary:
 	var location_times: Dictionary[StringName, float] = _location_time_seconds.duplicate()
 	# Включаем текущий визит, не меняя накопленные значения в игре.
-	if _last_location_id != &"":
+	if _last_location_id != &"" and not SceneManager.is_technical_location(_last_location_id):
 		location_times[_last_location_id] = get_location_time_seconds(_last_location_id)
 	return {
 		"money_earned": _money_earned,
@@ -62,6 +66,13 @@ func restore_save_data(data: Dictionary) -> void:
 	_money_earned = data["money_earned"]
 	_location_visits.assign(data["location_visits"])
 	_location_time_seconds.assign(data["location_time_seconds"])
+	# Старые сохранения могли учитывать техническую TestRoom как посещение.
+	for location_id: StringName in _location_visits.keys():
+		if SceneManager.is_technical_location(location_id):
+			_location_visits.erase(location_id)
+	for location_id: StringName in _location_time_seconds.keys():
+		if SceneManager.is_technical_location(location_id):
+			_location_time_seconds.erase(location_id)
 	_last_location_id = data["current_location_id"]
 	# Время текущего визита уже включено в сохранённые итоги.
 	_location_entered_at = TimeManager.get_total_seconds()
@@ -76,9 +87,12 @@ func _on_location_entered(location_id: StringName) -> void:
 	# Перезагрузка текущей локации не считается повторным посещением.
 	if location_id == _last_location_id:
 		return
-	if _last_location_id != &"":
+	if _last_location_id != &"" and not SceneManager.is_technical_location(_last_location_id):
 		_location_time_seconds[_last_location_id] = get_location_time_seconds(_last_location_id)
 	_location_entered_at = TimeManager.get_total_seconds()
 	_last_location_id = location_id
+	# Текущий ID нужен SaveManager, но технический переход не считается визитом.
+	if SceneManager.is_technical_location(location_id):
+		return
 	_location_visits[location_id] = get_location_visit_count(location_id) + 1
 	location_visited.emit(location_id, _location_visits[location_id])

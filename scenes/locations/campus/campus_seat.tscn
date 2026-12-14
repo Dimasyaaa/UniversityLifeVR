@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campus/campus_seat.gd" id="1_seat"]
+[ext_resource type="Script" path="res://scripts/campus/handle_hint.gd" id="2_hint"]
+
+[sub_resource type="StandardMaterial3D" id="SeatWood"]
+albedo_color = Color(0.53, 0.32, 0.16, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="SeatWoodAlt"]
+albedo_color = Color(0.49, 0.29, 0.14, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("SeatWood")
+size = Vector3(0.72, 0.055, 0.155)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("SeatWoodAlt")
+size = Vector3(0.72, 0.055, 0.155)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(0.74, 0.12, 0.51)
+
+[node name="CampusSeat" type="Node3D"]
+script = ExtResource("1_seat")
+
+[node name="FrontSlat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, -0.17)
+mesh = SubResource("Mesh_1")
+
+[node name="MiddleSlat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("Mesh_2")
+
+[node name="RearSlat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, 0.17)
+mesh = SubResource("Mesh_1")
+
+[node name="SeatInteraction" type="StaticBody3D" parent="." groups=["interactable"]]
+position = Vector3(0, 0.45, 0)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("2_hint")
+handle_mesh_path = NodePath("../FrontSlat")
+proximity_distance = 0.9
+highlight_color = Color(0.94, 0.77, 0.43, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeatInteraction"]
+shape = SubResource("Shape_1")
+
+[node name="PassengerAnchor" type="Marker3D" parent="."]
+
+[node name="PassengerEyeTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.20, -0.03)
+
+[node name="StandingPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.01, -0.89)

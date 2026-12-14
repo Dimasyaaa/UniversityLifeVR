@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campus/campus_rest_area.gd" id="1_rest"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_bench.tscn" id="2_bench"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_plant.tscn" id="3_plant"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_noticeboard.tscn" id="4_board"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="5_screen"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_stand_prompt.tscn" id="6_prompt"]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_cooler.tscn" id="7_cooler"]
+
+[sub_resource type="StandardMaterial3D" id="StandPromptMaterial"]
+shading_mode = 0
+transparency = 1
+cull_mode = 2
+render_priority = 1
+
+[node name="CampusRestArea" type="Node3D"]
+script = ExtResource("1_rest")
+
+[node name="BenchNear" parent="." instance=ExtResource("2_bench")]
+position = Vector3(-2.78, 0, -7.02)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="BenchFar" parent="." instance=ExtResource("2_bench")]
+position = Vector3(-2.78, 0, -8.78)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="PlantNear" parent="." instance=ExtResource("3_plant")]
+position = Vector3(2.77, 0, -6.54)
+
+[node name="PlantFar" parent="." instance=ExtResource("3_plant")]
+position = Vector3(2.77, 0, -9.26)
+rotation_degrees = Vector3(0, 70, 0)
+
+[node name="ScheduleBoard" parent="." instance=ExtResource("4_board")]
+position = Vector3(3.05, 1.77, -6.94)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Title" type="Label3D" parent="ScheduleBoard"]
+position = Vector3(0, 0.283, 0.079)
+pixel_size = 0.0015
+font_size = 30
+outline_size = 0
+modulate = Color(0.95, 0.93, 0.87, 1)
+text = "РАСПИСАНИЕ"
+
+[node name="SheetLeft" type="Label3D" parent="ScheduleBoard"]
+position = Vector3(-0.266, -0.085, 0.076)
+pixel_size = 0.0014
+font_size = 30
+outline_size = 0
+modulate = Color(0.15, 0.17, 0.16, 1)
+text = "Экзамен\n16:00"
+
+[node name="SheetRight" type="Label3D" parent="ScheduleBoard"]
+position = Vector3(0.266, -0.085, 0.076)
+pixel_size = 0.0014
+font_size = 27
+outline_size = 0
+modulate = Color(0.15, 0.17, 0.16, 1)
+text = "Учебные\nобъявления"
+
+[node name="NewsBoard" parent="." instance=ExtResource("4_board")]
+position = Vector3(3.05, 1.77, -8.86)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Title" type="Label3D" parent="NewsBoard"]
+position = Vector3(0, 0.283, 0.079)
+pixel_size = 0.0015
+font_size = 30
+outline_size = 0
+modulate = Color(0.95, 0.93, 0.87, 1)
+text = "ОБЪЯВЛЕНИЯ"
+
+[node name="SheetLeft" type="Label3D" parent="NewsBoard"]
+position = Vector3(-0.266, -0.085, 0.076)
+pixel_size = 0.0014
+font_size = 30
+outline_size = 0
+modulate = Color(0.15, 0.17, 0.16, 1)
+text = "Деканат\nпо учебным\nвопросам"
+
+[node name="SheetRight" type="Label3D" parent="NewsBoard"]
+position = Vector3(0.266, -0.085, 0.076)
+pixel_size = 0.0014
+font_size = 27
+outline_size = 0
+modulate = Color(0.15, 0.17, 0.16, 1)
+text = "Справочная\nинформация"
+
+[node name="WaterCooler" parent="." instance=ExtResource("7_cooler")]
+position = Vector3(2.83, 0, -7.9)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="StandPrompt" parent="." instance=ExtResource("5_screen")]
+visible = false
+screen_size = Vector2(0.48, 0.09)
+enabled = false
+collision_layer = 4194304
+scene = ExtResource("6_prompt")
+viewport_size = Vector2(640, 120)
+input_keyboard = false
+unshaded = true
+material = SubResource("StandPromptMaterial")

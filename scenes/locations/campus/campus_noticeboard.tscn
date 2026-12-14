@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="BoardFrame"]
+albedo_color = Color(0.34, 0.23, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Cork"]
+albedo_color = Color(0.59, 0.45, 0.27, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.88, 0.86, 0.78, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Header"]
+albedo_color = Color(0.22, 0.32, 0.32, 1)
+roughness = 0.66
+
+[sub_resource type="StandardMaterial3D" id="Pin"]
+albedo_color = Color(0.28, 0.14, 0.1, 1)
+roughness = 0.68
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("BoardFrame")
+size = Vector3(1.19, 0.88, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Cork")
+size = Vector3(1.1, 0.79, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Header")
+size = Vector3(1.04, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Paper")
+size = Vector3(0.44, 0.5, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Pin")
+size = Vector3(0.025, 0.025, 0.016)
+
+[node name="CampusNoticeboard" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh_1")
+
+[node name="Cork" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.045)
+mesh = SubResource("Mesh_2")
+
+[node name="TitleStrip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.283, 0.066)
+mesh = SubResource("Mesh_3")
+
+[node name="LeftPaper" type="MeshInstance3D" parent="."]
+position = Vector3(-0.266, -0.09, 0.067)
+mesh = SubResource("Mesh_4")
+
+[node name="LeftPin" type="MeshInstance3D" parent="."]
+position = Vector3(-0.266, 0.146, 0.083)
+mesh = SubResource("Mesh_5")
+
+[node name="RightPaper" type="MeshInstance3D" parent="."]
+position = Vector3(0.266, -0.09, 0.067)
+mesh = SubResource("Mesh_4")
+
+[node name="RightPin" type="MeshInstance3D" parent="."]
+position = Vector3(0.266, 0.146, 0.083)
+mesh = SubResource("Mesh_5")

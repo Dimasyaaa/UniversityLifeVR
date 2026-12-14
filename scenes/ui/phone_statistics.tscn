@@ -25,7 +25,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_statistics")
 location_names = Dictionary[StringName, String]({
-&"test_room": "Кампус: временная TestRoom",
+&"campus": "Кампус",
+&"test_room": "Тестовая локация",
 &"dorm_room": "Комната в общежитии",
 &"transport": "Транспорт"
 })
