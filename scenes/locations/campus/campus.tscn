@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_door.tscn" id="1_door"]
 [ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_entrance.tscn" id="2_entrance"]
 [ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_turnstile.tscn" id="3_turnstile"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_rest_area.tscn" id="4_rest"]
 
 [sub_resource type="StandardMaterial3D" id="Cream"]
 albedo_color = Color(0.9, 0.84, 0.72, 1)
@@ -1491,6 +1492,8 @@ shadow_enabled = false
 position = Vector3(0, 0, 3.6)
 
 [node name="Turnstile" parent="." instance=ExtResource("3_turnstile")]
+
+[node name="RestArea" parent="." instance=ExtResource("4_rest")]
 
 [node name="Spawn_Default" type="Marker3D" parent="."]
 position = Vector3(0, 0, 4.75)
