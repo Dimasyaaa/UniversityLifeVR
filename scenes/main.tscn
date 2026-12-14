@@ -12,6 +12,7 @@ script = ExtResource("3_main")
 [node name="Locations" type="Node3D" parent="." unique_id=528728883]
 
 [node name="Campus" parent="Locations" unique_id=1641343708 instance=ExtResource("2_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00035357475, 0.016323209, 0)
 
 [node name="VRPlayer" parent="." unique_id=2104762943 instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.75)

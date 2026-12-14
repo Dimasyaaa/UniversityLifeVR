@@ -1,0 +1,480 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campus/campus_wall_clock.gd" id="1_clock"]
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.19, 0.19, 0.18, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Dial"]
+albedo_color = Color(0.96, 0.95, 0.88, 1)
+roughness = 0.66
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+albedo_color = Color(0.09, 0.11, 0.10, 1)
+roughness = 0.52
+
+[sub_resource type="CylinderMesh" id="FrameMesh"]
+material = SubResource("Frame")
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.065
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="FaceMesh"]
+material = SubResource("Dial")
+top_radius = 0.239
+bottom_radius = 0.239
+height = 0.015
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="PinMesh"]
+material = SubResource("Ink")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 64
+
+[sub_resource type="BoxMesh" id="TickMesh"]
+material = SubResource("Ink")
+size = Vector3(0.008, 0.019, 0.004)
+
+[sub_resource type="BoxMesh" id="MinorTickMesh"]
+material = SubResource("Ink")
+size = Vector3(0.003, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="HourMesh"]
+material = SubResource("Ink")
+size = Vector3(0.014, 0.125, 0.007)
+
+[sub_resource type="BoxMesh" id="MinuteMesh"]
+material = SubResource("Ink")
+size = Vector3(0.01, 0.185, 0.007)
+
+[node name="CampusWallClock" type="Node3D"]
+script = ExtResource("1_clock")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.0325)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("FrameMesh")
+
+[node name="Dial" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.064)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("FaceMesh")
+
+[node name="Tick0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.224, 0.074)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("TickMesh")
+
+[node name="Tick1" type="MeshInstance3D" parent="."]
+position = Vector3(0.023832, 0.226751, 0.074)
+rotation_degrees = Vector3(0, 0, -6)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick2" type="MeshInstance3D" parent="."]
+position = Vector3(0.047404, 0.223018, 0.074)
+rotation_degrees = Vector3(0, 0, -12)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick3" type="MeshInstance3D" parent="."]
+position = Vector3(0.070456, 0.216841, 0.074)
+rotation_degrees = Vector3(0, 0, -18)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick4" type="MeshInstance3D" parent="."]
+position = Vector3(0.092736, 0.208288, 0.074)
+rotation_degrees = Vector3(0, 0, -24)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick5" type="MeshInstance3D" parent="."]
+position = Vector3(0.112, 0.19399, 0.074)
+rotation_degrees = Vector3(0, 0, -30)
+mesh = SubResource("TickMesh")
+
+[node name="Tick6" type="MeshInstance3D" parent="."]
+position = Vector3(0.134015, 0.184456, 0.074)
+rotation_degrees = Vector3(0, 0, -36)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick7" type="MeshInstance3D" parent="."]
+position = Vector3(0.152562, 0.169437, 0.074)
+rotation_degrees = Vector3(0, 0, -42)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick8" type="MeshInstance3D" parent="."]
+position = Vector3(0.169437, 0.152562, 0.074)
+rotation_degrees = Vector3(0, 0, -48)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick9" type="MeshInstance3D" parent="."]
+position = Vector3(0.184456, 0.134015, 0.074)
+rotation_degrees = Vector3(0, 0, -54)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick10" type="MeshInstance3D" parent="."]
+position = Vector3(0.19399, 0.112, 0.074)
+rotation_degrees = Vector3(0, 0, -60)
+mesh = SubResource("TickMesh")
+
+[node name="Tick11" type="MeshInstance3D" parent="."]
+position = Vector3(0.208288, 0.092736, 0.074)
+rotation_degrees = Vector3(0, 0, -66)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick12" type="MeshInstance3D" parent="."]
+position = Vector3(0.216841, 0.070456, 0.074)
+rotation_degrees = Vector3(0, 0, -72)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick13" type="MeshInstance3D" parent="."]
+position = Vector3(0.223018, 0.047404, 0.074)
+rotation_degrees = Vector3(0, 0, -78)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick14" type="MeshInstance3D" parent="."]
+position = Vector3(0.226751, 0.023832, 0.074)
+rotation_degrees = Vector3(0, 0, -84)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick15" type="MeshInstance3D" parent="."]
+position = Vector3(0.224, 0, 0.074)
+rotation_degrees = Vector3(0, 0, -90)
+mesh = SubResource("TickMesh")
+
+[node name="Tick16" type="MeshInstance3D" parent="."]
+position = Vector3(0.226751, -0.023832, 0.074)
+rotation_degrees = Vector3(0, 0, -96)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick17" type="MeshInstance3D" parent="."]
+position = Vector3(0.223018, -0.047404, 0.074)
+rotation_degrees = Vector3(0, 0, -102)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick18" type="MeshInstance3D" parent="."]
+position = Vector3(0.216841, -0.070456, 0.074)
+rotation_degrees = Vector3(0, 0, -108)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick19" type="MeshInstance3D" parent="."]
+position = Vector3(0.208288, -0.092736, 0.074)
+rotation_degrees = Vector3(0, 0, -114)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick20" type="MeshInstance3D" parent="."]
+position = Vector3(0.19399, -0.112, 0.074)
+rotation_degrees = Vector3(0, 0, -120)
+mesh = SubResource("TickMesh")
+
+[node name="Tick21" type="MeshInstance3D" parent="."]
+position = Vector3(0.184456, -0.134015, 0.074)
+rotation_degrees = Vector3(0, 0, -126)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick22" type="MeshInstance3D" parent="."]
+position = Vector3(0.169437, -0.152562, 0.074)
+rotation_degrees = Vector3(0, 0, -132)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick23" type="MeshInstance3D" parent="."]
+position = Vector3(0.152562, -0.169437, 0.074)
+rotation_degrees = Vector3(0, 0, -138)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick24" type="MeshInstance3D" parent="."]
+position = Vector3(0.134015, -0.184456, 0.074)
+rotation_degrees = Vector3(0, 0, -144)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick25" type="MeshInstance3D" parent="."]
+position = Vector3(0.112, -0.19399, 0.074)
+rotation_degrees = Vector3(0, 0, -150)
+mesh = SubResource("TickMesh")
+
+[node name="Tick26" type="MeshInstance3D" parent="."]
+position = Vector3(0.092736, -0.208288, 0.074)
+rotation_degrees = Vector3(0, 0, -156)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick27" type="MeshInstance3D" parent="."]
+position = Vector3(0.070456, -0.216841, 0.074)
+rotation_degrees = Vector3(0, 0, -162)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick28" type="MeshInstance3D" parent="."]
+position = Vector3(0.047404, -0.223018, 0.074)
+rotation_degrees = Vector3(0, 0, -168)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick29" type="MeshInstance3D" parent="."]
+position = Vector3(0.023832, -0.226751, 0.074)
+rotation_degrees = Vector3(0, 0, -174)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick30" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.224, 0.074)
+rotation_degrees = Vector3(0, 0, -180)
+mesh = SubResource("TickMesh")
+
+[node name="Tick31" type="MeshInstance3D" parent="."]
+position = Vector3(-0.023832, -0.226751, 0.074)
+rotation_degrees = Vector3(0, 0, -186)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick32" type="MeshInstance3D" parent="."]
+position = Vector3(-0.047404, -0.223018, 0.074)
+rotation_degrees = Vector3(0, 0, -192)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick33" type="MeshInstance3D" parent="."]
+position = Vector3(-0.070456, -0.216841, 0.074)
+rotation_degrees = Vector3(0, 0, -198)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick34" type="MeshInstance3D" parent="."]
+position = Vector3(-0.092736, -0.208288, 0.074)
+rotation_degrees = Vector3(0, 0, -204)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick35" type="MeshInstance3D" parent="."]
+position = Vector3(-0.112, -0.19399, 0.074)
+rotation_degrees = Vector3(0, 0, -210)
+mesh = SubResource("TickMesh")
+
+[node name="Tick36" type="MeshInstance3D" parent="."]
+position = Vector3(-0.134015, -0.184456, 0.074)
+rotation_degrees = Vector3(0, 0, -216)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick37" type="MeshInstance3D" parent="."]
+position = Vector3(-0.152562, -0.169437, 0.074)
+rotation_degrees = Vector3(0, 0, -222)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick38" type="MeshInstance3D" parent="."]
+position = Vector3(-0.169437, -0.152562, 0.074)
+rotation_degrees = Vector3(0, 0, -228)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick39" type="MeshInstance3D" parent="."]
+position = Vector3(-0.184456, -0.134015, 0.074)
+rotation_degrees = Vector3(0, 0, -234)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick40" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19399, -0.112, 0.074)
+rotation_degrees = Vector3(0, 0, -240)
+mesh = SubResource("TickMesh")
+
+[node name="Tick41" type="MeshInstance3D" parent="."]
+position = Vector3(-0.208288, -0.092736, 0.074)
+rotation_degrees = Vector3(0, 0, -246)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick42" type="MeshInstance3D" parent="."]
+position = Vector3(-0.216841, -0.070456, 0.074)
+rotation_degrees = Vector3(0, 0, -252)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick43" type="MeshInstance3D" parent="."]
+position = Vector3(-0.223018, -0.047404, 0.074)
+rotation_degrees = Vector3(0, 0, -258)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick44" type="MeshInstance3D" parent="."]
+position = Vector3(-0.226751, -0.023832, 0.074)
+rotation_degrees = Vector3(0, 0, -264)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick45" type="MeshInstance3D" parent="."]
+position = Vector3(-0.224, 0, 0.074)
+rotation_degrees = Vector3(0, 0, -270)
+mesh = SubResource("TickMesh")
+
+[node name="Tick46" type="MeshInstance3D" parent="."]
+position = Vector3(-0.226751, 0.023832, 0.074)
+rotation_degrees = Vector3(0, 0, -276)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick47" type="MeshInstance3D" parent="."]
+position = Vector3(-0.223018, 0.047404, 0.074)
+rotation_degrees = Vector3(0, 0, -282)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick48" type="MeshInstance3D" parent="."]
+position = Vector3(-0.216841, 0.070456, 0.074)
+rotation_degrees = Vector3(0, 0, -288)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick49" type="MeshInstance3D" parent="."]
+position = Vector3(-0.208288, 0.092736, 0.074)
+rotation_degrees = Vector3(0, 0, -294)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick50" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19399, 0.112, 0.074)
+rotation_degrees = Vector3(0, 0, -300)
+mesh = SubResource("TickMesh")
+
+[node name="Tick51" type="MeshInstance3D" parent="."]
+position = Vector3(-0.184456, 0.134015, 0.074)
+rotation_degrees = Vector3(0, 0, -306)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick52" type="MeshInstance3D" parent="."]
+position = Vector3(-0.169437, 0.152562, 0.074)
+rotation_degrees = Vector3(0, 0, -312)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick53" type="MeshInstance3D" parent="."]
+position = Vector3(-0.152562, 0.169437, 0.074)
+rotation_degrees = Vector3(0, 0, -318)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick54" type="MeshInstance3D" parent="."]
+position = Vector3(-0.134015, 0.184456, 0.074)
+rotation_degrees = Vector3(0, 0, -324)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick55" type="MeshInstance3D" parent="."]
+position = Vector3(-0.112, 0.19399, 0.074)
+rotation_degrees = Vector3(0, 0, -330)
+mesh = SubResource("TickMesh")
+
+[node name="Tick56" type="MeshInstance3D" parent="."]
+position = Vector3(-0.092736, 0.208288, 0.074)
+rotation_degrees = Vector3(0, 0, -336)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick57" type="MeshInstance3D" parent="."]
+position = Vector3(-0.070456, 0.216841, 0.074)
+rotation_degrees = Vector3(0, 0, -342)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick58" type="MeshInstance3D" parent="."]
+position = Vector3(-0.047404, 0.223018, 0.074)
+rotation_degrees = Vector3(0, 0, -348)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Tick59" type="MeshInstance3D" parent="."]
+position = Vector3(-0.023832, 0.226751, 0.074)
+rotation_degrees = Vector3(0, 0, -354)
+mesh = SubResource("MinorTickMesh")
+
+[node name="Number1" type="Label3D" parent="."]
+position = Vector3(0.088, 0.15242, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "1"
+
+[node name="Number2" type="Label3D" parent="."]
+position = Vector3(0.15242, 0.088, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "2"
+
+[node name="Number3" type="Label3D" parent="."]
+position = Vector3(0.176, 0, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "3"
+
+[node name="Number4" type="Label3D" parent="."]
+position = Vector3(0.15242, -0.088, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "4"
+
+[node name="Number5" type="Label3D" parent="."]
+position = Vector3(0.088, -0.15242, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "5"
+
+[node name="Number6" type="Label3D" parent="."]
+position = Vector3(0, -0.176, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "6"
+
+[node name="Number7" type="Label3D" parent="."]
+position = Vector3(-0.088, -0.15242, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "7"
+
+[node name="Number8" type="Label3D" parent="."]
+position = Vector3(-0.15242, -0.088, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "8"
+
+[node name="Number9" type="Label3D" parent="."]
+position = Vector3(-0.176, 0, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "9"
+
+[node name="Number10" type="Label3D" parent="."]
+position = Vector3(-0.15242, 0.088, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "10"
+
+[node name="Number11" type="Label3D" parent="."]
+position = Vector3(-0.088, 0.15242, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "11"
+
+[node name="Number12" type="Label3D" parent="."]
+position = Vector3(0, 0.176, 0.077)
+pixel_size = 0.00115
+font_size = 31
+outline_size = 0
+modulate = Color(0.09, 0.11, 0.10, 1)
+text = "12"
+
+[node name="HourHand" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.085)
+
+[node name="Mesh" type="MeshInstance3D" parent="HourHand"]
+position = Vector3(0, 0.0625, 0)
+mesh = SubResource("HourMesh")
+
+[node name="MinuteHand" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.096)
+
+[node name="Mesh" type="MeshInstance3D" parent="MinuteHand"]
+position = Vector3(0, 0.0925, 0)
+mesh = SubResource("MinuteMesh")
+
+[node name="CenterPin" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.105)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("PinMesh")

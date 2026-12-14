@@ -5,6 +5,13 @@
 [ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_turnstile.tscn" id="3_turnstile"]
 [ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_rest_area.tscn" id="4_rest"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/campus/university_ambience.wav" id="5_ambience"]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_rear_entrance.tscn" id="6_rear_entrance"]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_wall_clock.tscn" id="7_clock"]
+[ext_resource type="PackedScene" path="res://scenes/locations/campus/campus_evacuation_plan.tscn" id="8_evacuation"]
+
 [sub_resource type="StandardMaterial3D" id="Cream"]
 albedo_color = Color(0.9, 0.84, 0.72, 1)
 roughness = 0.85
@@ -287,6 +294,11 @@ material = SubResource("Cream")
 size = Vector3(0.72, 0.22, 0.022)
 
 [node name="Campus" type="Node3D"]
+
+[node name="UniversityAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ambience")
+volume_db = -32.0
+autoplay = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_campus")
@@ -1408,53 +1420,9 @@ mesh = SubResource("Mesh_11")
 position = Vector3(2.24, 0.6, 0.103)
 mesh = SubResource("Mesh_11")
 
-[node name="ApproachWall" type="StaticBody3D" parent="Structure"]
+[node name="RearEntrance" parent="Structure" instance=ExtResource("6_rear_entrance")]
 position = Vector3(0, 0, 5.7)
 rotation_degrees = Vector3(0, 180, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 1.5, 0)
-shape = SubResource("Shape_7_End")
-
-[node name="Upper" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 2.4, 0)
-mesh = SubResource("Mesh_18_End")
-
-[node name="Middle" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 1.46, 0)
-mesh = SubResource("Mesh_19_End")
-
-[node name="Lower" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 0.56, 0)
-mesh = SubResource("Mesh_20_End")
-
-[node name="ChairRail" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 1.115, 0.115)
-mesh = SubResource("Mesh_21_End")
-
-[node name="Skirting" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 0.075, 0.112)
-mesh = SubResource("Mesh_22_End")
-
-[node name="Cornice" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0, 2.94, 0.12)
-mesh = SubResource("Mesh_23_End")
-
-[node name="PanelJoint1" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(-1.08, 0.6, 0.103)
-mesh = SubResource("Mesh_11")
-
-[node name="PanelJoint2" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(-0.36, 0.6, 0.103)
-mesh = SubResource("Mesh_11")
-
-[node name="PanelJoint3" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(0.36, 0.6, 0.103)
-mesh = SubResource("Mesh_11")
-
-[node name="PanelJoint4" type="MeshInstance3D" parent="Structure/ApproachWall"]
-position = Vector3(1.08, 0.6, 0.103)
-mesh = SubResource("Mesh_11")
 
 [node name="VestibuleFixture" type="MeshInstance3D" parent="Lighting"]
 position = Vector3(0, 2.96, 1.78)
@@ -1494,6 +1462,14 @@ position = Vector3(0, 0, 3.6)
 [node name="Turnstile" parent="." instance=ExtResource("3_turnstile")]
 
 [node name="RestArea" parent="." instance=ExtResource("4_rest")]
+
+[node name="WallClock" parent="Details" instance=ExtResource("7_clock")]
+position = Vector3(-3.075, 2.45, -7.9)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="EvacuationPlan" parent="Details" instance=ExtResource("8_evacuation")]
+position = Vector3(-1.996, 1.74, -0.75)
+rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Spawn_Default" type="Marker3D" parent="."]
 position = Vector3(0, 0, 4.75)
