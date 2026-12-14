@@ -281,6 +281,10 @@ size = Vector3(5.6, 0.15, 0.045)
 material = SubResource("Cream")
 size = Vector3(5.6, 0.12, 0.05)
 
+[sub_resource type="BoxMesh" id="ExamScheduleMesh"]
+material = SubResource("Cream")
+size = Vector3(0.72, 0.22, 0.022)
+
 [node name="Campus" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -1083,6 +1087,9 @@ shadow_enabled = false
 [node name="LectureHall" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(-1.91, 0, -2.2)
 rotation_degrees = Vector3(0, 90, 0)
+display_name = "Лекционный зал"
+target_location = &"lecture_hall"
+return_spawn = &"Spawn_FromLectureHall"
 
 [node name="Sign" type="Label3D" parent="Doors/LectureHall"]
 position = Vector3(0, 2.29, 0.085)
@@ -1096,6 +1103,9 @@ no_depth_test = false
 [node name="Cafeteria" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(1.91, 0, -2.2)
 rotation_degrees = Vector3(0, -90, 0)
+display_name = "Столовая"
+target_location = &"cafeteria"
+return_spawn = &"Spawn_FromCafeteria"
 
 [node name="Sign" type="Label3D" parent="Doors/Cafeteria"]
 position = Vector3(0, 2.29, 0.085)
@@ -1109,6 +1119,10 @@ no_depth_test = false
 [node name="Exam" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(-1.91, 0, -4.8)
 rotation_degrees = Vector3(0, 90, 0)
+display_name = "Экзаменационная\nаудитория"
+target_location = &"exam"
+return_spawn = &"Spawn_FromExam"
+access_rule = 1
 
 [node name="Sign" type="Label3D" parent="Doors/Exam"]
 position = Vector3(0, 2.29, 0.085)
@@ -1119,9 +1133,24 @@ modulate = Color(0.18, 0.11, 0.065, 1)
 text = "Экзаменационная\nаудитория"
 no_depth_test = false
 
+[node name="ExamSchedule" type="MeshInstance3D" parent="Doors/Exam"]
+position = Vector3(0, 1.75, 0.078)
+mesh = SubResource("ExamScheduleMesh")
+
+[node name="ExamScheduleText" type="Label3D" parent="Doors/Exam"]
+position = Vector3(0, 1.75, 0.092)
+pixel_size = 0.0016
+font_size = 30
+outline_size = 0
+modulate = Color(0.18, 0.11, 0.065, 1)
+text = "Начало экзамена\n16:00"
+
 [node name="Club" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(1.91, 0, -4.8)
 rotation_degrees = Vector3(0, -90, 0)
+display_name = "Клуб / вечеринка"
+target_location = &"club"
+return_spawn = &"Spawn_FromClub"
 
 [node name="Sign" type="Label3D" parent="Doors/Club"]
 position = Vector3(0, 2.29, 0.085)
@@ -1135,6 +1164,9 @@ no_depth_test = false
 [node name="Library" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(-1.91, 0, -11)
 rotation_degrees = Vector3(0, 90, 0)
+display_name = "Библиотека"
+target_location = &"library"
+return_spawn = &"Spawn_FromLibrary"
 
 [node name="Sign" type="Label3D" parent="Doors/Library"]
 position = Vector3(0, 2.29, 0.085)
@@ -1148,6 +1180,9 @@ no_depth_test = false
 [node name="CourierJob" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(1.91, 0, -11)
 rotation_degrees = Vector3(0, -90, 0)
+display_name = "Курьерская\nподработка"
+target_location = &"courier_job"
+return_spawn = &"Spawn_FromCourierJob"
 
 [node name="Sign" type="Label3D" parent="Doors/CourierJob"]
 position = Vector3(0, 2.29, 0.085)
@@ -1161,6 +1196,9 @@ no_depth_test = false
 [node name="Gym" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(-1.91, 0, -13.5)
 rotation_degrees = Vector3(0, 90, 0)
+display_name = "Спортзал"
+target_location = &"gym"
+return_spawn = &"Spawn_FromGym"
 
 [node name="Sign" type="Label3D" parent="Doors/Gym"]
 position = Vector3(0, 2.29, 0.085)
@@ -1174,6 +1212,9 @@ no_depth_test = false
 [node name="MedicalOffice" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(1.91, 0, -13.5)
 rotation_degrees = Vector3(0, -90, 0)
+display_name = "Медицинский кабинет"
+target_location = &"medical_office"
+return_spawn = &"Spawn_FromMedicalOffice"
 
 [node name="Sign" type="Label3D" parent="Doors/MedicalOffice"]
 position = Vector3(0, 2.29, 0.085)
@@ -1187,6 +1228,9 @@ no_depth_test = false
 [node name="Workshop" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(-1.91, 0, -16)
 rotation_degrees = Vector3(0, 90, 0)
+display_name = "Мастерская"
+target_location = &"workshop"
+return_spawn = &"Spawn_FromWorkshop"
 
 [node name="Sign" type="Label3D" parent="Doors/Workshop"]
 position = Vector3(0, 2.29, 0.085)
@@ -1200,6 +1244,9 @@ no_depth_test = false
 [node name="DeanOffice" parent="Doors" instance=ExtResource("1_door")]
 position = Vector3(1.91, 0, -16)
 rotation_degrees = Vector3(0, -90, 0)
+display_name = "Деканат"
+target_location = &"dean_office"
+return_spawn = &"Spawn_FromDeanOffice"
 
 [node name="Sign" type="Label3D" parent="Doors/DeanOffice"]
 position = Vector3(0, 2.29, 0.085)
@@ -1450,3 +1497,43 @@ position = Vector3(0, 0, 4.75)
 
 [node name="Spawn_FromTransport" type="Marker3D" parent="."]
 position = Vector3(0, 0, 4.75)
+
+[node name="Spawn_FromLectureHall" type="Marker3D" parent="."]
+position = Vector3(-0.65, 0, -2.2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Spawn_FromCafeteria" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -2.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Spawn_FromExam" type="Marker3D" parent="."]
+position = Vector3(-0.65, 0, -4.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Spawn_FromClub" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -4.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Spawn_FromLibrary" type="Marker3D" parent="."]
+position = Vector3(-0.65, 0, -11)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Spawn_FromCourierJob" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -11)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Spawn_FromGym" type="Marker3D" parent="."]
+position = Vector3(-0.65, 0, -13.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Spawn_FromMedicalOffice" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -13.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Spawn_FromWorkshop" type="Marker3D" parent="."]
+position = Vector3(-0.65, 0, -16)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Spawn_FromDeanOffice" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -16)
+rotation_degrees = Vector3(0, 90, 0)

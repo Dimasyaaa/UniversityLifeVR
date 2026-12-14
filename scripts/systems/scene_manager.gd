@@ -20,6 +20,7 @@ var _location_root: Node3D
 var _player: Player
 var _current_location: Node3D
 var _current_location_id: StringName = &""
+var _location_context: Dictionary = {}
 var _initial_location_id: StringName = &""
 var _transitioning: bool = false
 var _target_location_id: StringName = &""
@@ -100,6 +101,33 @@ func get_current_location() -> Node3D:
 	return _current_location
 
 
+## Контекст последнего успешного перехода. Внешний код получает только копию.
+func get_location_context() -> Dictionary:
+	return _location_context.duplicate(true)
+
+
+## Техническая сцена не является самостоятельной игровой локацией статистики.
+func is_technical_location(location_id: StringName) -> bool:
+	return location_id == &"test_room"
+
+
+## Пустой контекст сохраняет совместимость с обычными переходами модуля 7.
+func is_location_context_valid(location_id: StringName, context: Dictionary) -> bool:
+	if context.is_empty():
+		return true
+	for key: String in ["source_location", "source_door", "destination_id", "return_spawn"]:
+		if not context.get(key) is StringName:
+			return false
+		var value: String = String(context[key])
+		if value.is_empty() or value.validate_node_name() != value:
+			return false
+	if not context.get("display_name") is String or String(context["display_name"]).strip_edges().is_empty():
+		return false
+	if not has_location(context["source_location"]):
+		return false
+	return location_id == &"test_room" or context["destination_id"] == location_id
+
+
 func get_initial_location_id() -> StringName:
 	return _initial_location_id
 
@@ -108,7 +136,11 @@ func is_transitioning() -> bool:
 	return _transitioning
 
 
-func change_location(location_id: StringName, spawn_name: StringName = &"Spawn_Default") -> bool:
+func change_location(
+	location_id: StringName,
+	spawn_name: StringName = &"Spawn_Default",
+	context: Dictionary = {}
+) -> bool:
 	# true означает, что запрос принят. Итог приходит отдельным сигналом.
 	if _transitioning:
 		return _reject("Переход уже выполняется.")
@@ -116,6 +148,8 @@ func change_location(location_id: StringName, spawn_name: StringName = &"Spawn_D
 		return _reject("Сначала нужно подключить Main через setup().")
 	if not has_location(location_id):
 		return _reject("Неизвестная локация: %s" % location_id)
+	if not is_location_context_valid(location_id, context):
+		return _reject("Неверный контекст перехода.")
 	var marker_name: String = String(spawn_name)
 	if marker_name.is_empty() or marker_name.validate_node_name() != marker_name:
 		return _reject("Нужно имя Marker3D, расположенного непосредственно в корне локации.")
@@ -124,19 +158,19 @@ func change_location(location_id: StringName, spawn_name: StringName = &"Spawn_D
 	_request_number += 1
 	_movement_was_enabled = _player.is_movement_enabled()
 	_player.set_movement_enabled(false)
-	_perform_transition.call_deferred(location_id, spawn_name, _request_number)
+	_perform_transition.call_deferred(location_id, spawn_name, _request_number, context.duplicate(true))
 	transition_started.emit(location_id)
 	return true
 
 
-func _perform_transition(location_id: StringName, spawn_name: StringName, request_number: int) -> void:
+func _perform_transition(location_id: StringName, spawn_name: StringName, request_number: int, context: Dictionary) -> void:
 	# Запрос от уже закрытого Main не должен менять новый экземпляр Main.
 	if request_number != _request_number:
 		return
-	_fade_to(1.0, _replace_after_black.bind(location_id, spawn_name, request_number))
+	_fade_to(1.0, _replace_after_black.bind(location_id, spawn_name, request_number, context))
 
 
-func _replace_after_black(location_id: StringName, spawn_name: StringName, request_number: int) -> void:
+func _replace_after_black(location_id: StringName, spawn_name: StringName, request_number: int, context: Dictionary) -> void:
 	# XR Tools обновит материал в _process; даём полностью чёрному кадру отрисоваться.
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -165,13 +199,13 @@ func _replace_after_black(location_id: StringName, spawn_name: StringName, reque
 	if request_number != _request_number:
 		return
 	if reason.is_empty():
-		reason = _replace_location(location_id, spawn_name, packed_scene)
+		reason = _replace_location(location_id, spawn_name, packed_scene, context)
 	if request_number != _request_number:
 		return
 	_fade_to(0.0, _finish_transition.bind(location_id, spawn_name, reason, request_number))
 
 
-func _replace_location(location_id: StringName, spawn_name: StringName, packed_scene: PackedScene) -> String:
+func _replace_location(location_id: StringName, spawn_name: StringName, packed_scene: PackedScene, context: Dictionary) -> String:
 	if not _context_is_ready():
 		return "Игрок или локация больше не доступны."
 	if packed_scene == null or not packed_scene.can_instantiate():
@@ -199,6 +233,7 @@ func _replace_location(location_id: StringName, spawn_name: StringName, packed_s
 		return "Не удалось разместить игрока у точки появления."
 	_current_location = next_location
 	_current_location_id = location_id
+	_location_context = context.duplicate(true)
 	# Локация уже прошла _ready(); восстанавливаем её до снятия затемнения.
 	location_loaded.emit(location_id)
 	previous_location.queue_free()
@@ -281,6 +316,7 @@ func _clear_context() -> void:
 	_player = null
 	_current_location = null
 	_current_location_id = &""
+	_location_context.clear()
 	_initial_location_id = &""
 	if cancelled_location_id != &"":
 		transition_failed.emit(cancelled_location_id, "Переход отменён при закрытии Main.")

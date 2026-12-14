@@ -1,7 +1,7 @@
 extends Control
 ## Заработок и посещения за день. Данные хранит StatisticsManager.
 
-@export var location_names: Dictionary[StringName, String] = {&"test_room": "Тестовая комната"}
+@export var location_names: Dictionary[StringName, String] = {&"campus": "Кампус", &"test_room": "Тестовая комната"}
 
 @onready var _statistics: Node = get_node("/root/StatisticsManager")
 @onready var _time: Node = get_node("/root/TimeManager")

@@ -97,6 +97,7 @@ func _collect_save_data() -> Dictionary:
 		"location": {
 			"location_id": SceneManager.get_current_location_id(),
 			"states": _location_states.duplicate(true),
+			"context": SceneManager.get_location_context(),
 		},
 	}
 
@@ -124,12 +125,15 @@ func read_save_data() -> Dictionary:
 	# Старые сохранения версии 1 ещё не содержат состояний локаций.
 	if not data["location"].has("states"):
 		data["location"]["states"] = {}
+	# Старые сохранения не содержат контекста двери.
+	if not data["location"].has("context"):
+		data["location"]["context"] = {}
 	return data
 
 
 func _begin_load(data: Dictionary) -> void:
 	_restore_data(data)
-	if not SceneManager.change_location(data["location"]["location_id"]):
+	if not SceneManager.change_location(data["location"]["location_id"], &"Spawn_Default", data["location"]["context"]):
 		_cancel_load("Не удалось начать переход в сохранённую локацию.")
 
 
@@ -245,6 +249,7 @@ func _is_save_data_valid(data: Dictionary) -> bool:
 	var expected: Dictionary = _collect_save_data()
 	# Посещённые комнаты и их поля у разных сохранений могут отличаться.
 	expected["location"]["states"] = {}
+	expected["location"]["context"] = {}
 	if not _matches_fields(data, expected):
 		return false
 	for state: Variant in data["location"]["states"].values():
@@ -255,6 +260,8 @@ func _is_save_data_valid(data: Dictionary) -> bool:
 			return false
 	var location_id: StringName = data["location"]["location_id"]
 	if not SceneManager.has_location(location_id) or data["statistics"]["current_location_id"] != location_id:
+		return false
+	if not SceneManager.is_location_context_valid(location_id, data["location"]["context"]):
 		return false
 	var seconds: float = data["time"]["total_seconds"]
 	if not is_finite(seconds) or seconds < 0.0 or seconds > TimeManager.SECONDS_PER_DAY:

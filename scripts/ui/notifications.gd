@@ -59,6 +59,16 @@ func _enqueue(heading: String, title: String) -> void:
 		_show_next()
 
 
+## Краткое сообщение от интерактивного объекта. Повторные нажатия не засоряют очередь.
+func show_message(heading: String, title: String) -> void:
+	if not _timer.is_stopped() and _heading.text == heading and _title.text == title:
+		return
+	for message: Dictionary in _messages:
+		if message["heading"] == heading and message["title"] == title:
+			return
+	_enqueue(heading, title)
+
+
 func _show_next() -> void:
 	if _messages.is_empty():
 		hide()
