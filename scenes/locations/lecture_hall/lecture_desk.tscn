@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/desk_top.obj" id="1_top"]
+[ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/oak.tres" id="2_oak"]
+
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.17, 0.18, 0.19, 1)
+metallic = 0.36
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="Shape_Top"]
+size = Vector3(3.1, 0.06, 0.62)
+
+[sub_resource type="BoxMesh" id="Mesh_Support"]
+material = SubResource("Mat_Metal")
+size = Vector3(0.08, 0.72, 0.54)
+
+[sub_resource type="BoxShape3D" id="Shape_Support"]
+size = Vector3(0.08, 0.72, 0.54)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskApron"]
+material = ExtResource("2_oak")
+size = Vector3(2.82, 0.22, 0.035)
+
+[node name="LectureDesk" type="Node3D"]
+
+
+[node name="Tabletop" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tabletop"]
+mesh = ExtResource("1_top")
+material_override = ExtResource("2_oak")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tabletop"]
+shape = SubResource("Shape_Top")
+
+[node name="LeftSupport" type="StaticBody3D" parent="."]
+position = Vector3(-1.43, 0.36, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LeftSupport"]
+mesh = SubResource("Mesh_Support")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftSupport"]
+shape = SubResource("Shape_Support")
+
+[node name="RightSupport" type="StaticBody3D" parent="."]
+position = Vector3(1.43, 0.36, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RightSupport"]
+mesh = SubResource("Mesh_Support")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightSupport"]
+shape = SubResource("Shape_Support")
+
+
+
+[node name="FrontApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.59, -0.265)
+mesh = SubResource("Mesh_DeskApron")
+
+

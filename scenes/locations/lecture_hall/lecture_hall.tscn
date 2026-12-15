@@ -1,0 +1,1027 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_wall_panel.tscn" id="2_panel"]
+[ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/oak.tres" id="3_oak"]
+[ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/carpet.tres" id="4_carpet"]
+
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_row.tscn" id="1_row"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.89, 0.875, 0.84, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ceiling"]
+albedo_color = Color(0.93, 0.925, 0.90, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Frame"]
+albedo_color = Color(0.18, 0.19, 0.20, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Board"]
+albedo_color = Color(0.15, 0.22, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Screen"]
+albedo_color = Color(0.91, 0.92, 0.91, 1)
+roughness = 0.85
+
+[sub_resource type="Environment" id="Environment_hall"]
+background_mode = 1
+background_color = Color(0.34, 0.35, 0.37, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.97, 0.93, 1)
+ambient_light_energy = 0.68
+
+[sub_resource type="BoxMesh" id="Mesh_FrontWall"]
+material = SubResource("Mat_Wall")
+size = Vector3(10, 4.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_FrontWall"]
+size = Vector3(10, 4.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_SideWall"]
+material = SubResource("Mat_Wall")
+size = Vector3(0.2, 4.5, 12.4)
+
+[sub_resource type="BoxShape3D" id="Shape_SideWall"]
+size = Vector3(0.2, 4.5, 12.4)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(10.4, 0.2, 12.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Ceiling"]
+size = Vector3(10.4, 0.2, 12.4)
+
+[sub_resource type="BoxMesh" id="Mesh_RearSide"]
+material = SubResource("Mat_Wall")
+size = Vector3(4.3, 4.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_RearSide"]
+size = Vector3(4.3, 4.5, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorHeader"]
+material = SubResource("Mat_Wall")
+size = Vector3(1.4, 1.65, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_DoorHeader"]
+size = Vector3(1.4, 1.65, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_ClosedDoorPlaceholder"]
+material = ExtResource("3_oak")
+size = Vector3(1.36, 2.25, 0.09)
+
+[sub_resource type="BoxShape3D" id="Shape_ClosedDoorPlaceholder"]
+size = Vector3(1.36, 2.25, 0.09)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorFrameSide"]
+material = SubResource("Mat_Frame")
+size = Vector3(0.08, 2.3, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_DoorFrameSide"]
+size = Vector3(0.08, 2.3, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_DoorFrameTop"]
+material = SubResource("Mat_Frame")
+size = Vector3(1.46, 0.08, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_DoorFrameTop"]
+size = Vector3(1.46, 0.08, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_FrontFloor"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.24, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_FrontFloor"]
+size = Vector3(10, 0.24, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_Tier1"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.24, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Tier1"]
+size = Vector3(10, 0.24, 1.9)
+
+[sub_resource type="BoxMesh" id="Mesh_Tier2"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.44, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Tier2"]
+size = Vector3(10, 0.44, 1.9)
+
+[sub_resource type="BoxMesh" id="Mesh_Tier3"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.64, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Tier3"]
+size = Vector3(10, 0.64, 1.9)
+
+[sub_resource type="BoxMesh" id="Mesh_Tier4"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.84, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Tier4"]
+size = Vector3(10, 0.84, 1.9)
+
+[sub_resource type="BoxMesh" id="Mesh_RearLanding"]
+material = ExtResource("4_carpet")
+size = Vector3(10, 0.84, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_RearLanding"]
+size = Vector3(10, 0.84, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_Ramp_Side"]
+material = ExtResource("4_carpet")
+size = Vector3(1.3, 0.08, 0.67052)
+
+[sub_resource type="BoxShape3D" id="Shape_Ramp_Side"]
+size = Vector3(1.3, 0.08, 0.67052)
+
+[sub_resource type="BoxMesh" id="Mesh_Ramp_Center"]
+material = ExtResource("4_carpet")
+size = Vector3(1.2, 0.08, 0.67052)
+
+[sub_resource type="BoxShape3D" id="Shape_Ramp_Center"]
+size = Vector3(1.2, 0.08, 0.67052)
+
+[sub_resource type="BoxMesh" id="Mesh_TeachingDeskTop"]
+material = ExtResource("3_oak")
+size = Vector3(1.7, 0.07, 0.7)
+
+[sub_resource type="BoxShape3D" id="Shape_TeachingDeskTop"]
+size = Vector3(1.7, 0.07, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_TeacherSupport"]
+material = SubResource("Mat_Frame")
+size = Vector3(0.08, 0.75, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_TeacherSupport"]
+size = Vector3(0.08, 0.75, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_BoardPlaceholder"]
+material = SubResource("Mat_Board")
+size = Vector3(2.9, 1.4, 0.08)
+
+[sub_resource type="BoxShape3D" id="Shape_BoardPlaceholder"]
+size = Vector3(2.9, 1.4, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenPlaceholder"]
+material = SubResource("Mat_Screen")
+size = Vector3(3.7, 2.05, 0.07)
+
+[sub_resource type="BoxShape3D" id="Shape_ScreenPlaceholder"]
+size = Vector3(3.7, 2.05, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trim"]
+albedo_color = Color(0.16, 0.17, 0.17, 1)
+roughness = 0.8
+
+
+[sub_resource type="StandardMaterial3D" id="Mat_Diffuser"]
+albedo_color = Color(0.98, 0.96, 0.91, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.95, 0.83, 1)
+emission_energy_multiplier = 1.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_Amber"]
+albedo_color = Color(0.82, 0.52, 0.22, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.58, 0.25, 1)
+emission_energy_multiplier = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_Exit"]
+albedo_color = Color(0.14, 0.38, 0.27, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.12, 0.32, 0.2, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_Handle"]
+albedo_color = Color(0.57, 0.59, 0.6, 1)
+roughness = 0.8
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_White"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.8
+
+
+[sub_resource type="BoxMesh" id="Decor_Cove"]
+material = SubResource("Mat_Amber")
+size = Vector3(0.075, 0.06, 11.55)
+
+[sub_resource type="BoxMesh" id="Decor_CoveTrim"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.05, 0.11, 11.55)
+
+[sub_resource type="BoxMesh" id="Decor_TierSkirting"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.04, 0.1, 1.9)
+
+[sub_resource type="BoxMesh" id="Decor_FrontSkirting"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.04, 0.1, 3)
+
+[sub_resource type="BoxMesh" id="Decor_RearSkirting"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.04, 0.1, 1.4)
+
+[sub_resource type="BoxMesh" id="Decor_CeilingRaft"]
+material = ExtResource("3_oak")
+size = Vector3(2.85, 0.115, 9.45)
+
+[sub_resource type="BoxMesh" id="Decor_RaftTrim"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.055, 0.045, 9.45)
+
+[sub_resource type="BoxMesh" id="Decor_Fixture"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.12, 0.065, 2.65)
+
+[sub_resource type="BoxMesh" id="Decor_Diffuser"]
+material = SubResource("Mat_Diffuser")
+size = Vector3(0.077, 0.022, 2.52)
+
+[sub_resource type="BoxMesh" id="Decor_Riser"]
+material = ExtResource("3_oak")
+size = Vector3(3.1, 0.185, 0.028)
+
+[sub_resource type="BoxMesh" id="Decor_StepEdge"]
+material = SubResource("Mat_Amber")
+size = Vector3(3.1, 0.019, 0.028)
+
+[sub_resource type="BoxMesh" id="Decor_BoardFrame"]
+material = SubResource("Mat_Trim")
+size = Vector3(2.99, 1.49, 0.06)
+
+[sub_resource type="BoxMesh" id="Decor_BoardTray"]
+material = SubResource("Mat_Handle")
+size = Vector3(2.9, 0.045, 0.12)
+
+[sub_resource type="BoxMesh" id="Decor_ScreenFrame"]
+material = SubResource("Mat_Trim")
+size = Vector3(3.8, 2.15, 0.065)
+
+[sub_resource type="BoxMesh" id="Decor_ScreenLowerRail"]
+material = SubResource("Mat_Trim")
+size = Vector3(3.66, 0.045, 0.06)
+
+[sub_resource type="BoxMesh" id="Decor_FrontWoodHeader"]
+material = ExtResource("3_oak")
+size = Vector3(6.9, 0.26, 0.065)
+
+[sub_resource type="BoxMesh" id="Decor_FrontWallWash"]
+material = SubResource("Mat_Amber")
+size = Vector3(6.8, 0.044, 0.05)
+
+[sub_resource type="BoxMesh" id="Decor_TeacherDeskApron"]
+material = ExtResource("3_oak")
+size = Vector3(1.46, 0.54, 0.045)
+
+[sub_resource type="BoxMesh" id="Decor_DoorHandlePlate"]
+material = SubResource("Mat_Handle")
+size = Vector3(0.075, 0.22, 0.025)
+
+[sub_resource type="BoxMesh" id="Decor_DoorHandle"]
+material = SubResource("Mat_Handle")
+size = Vector3(0.15, 0.027, 0.055)
+
+[sub_resource type="BoxMesh" id="Decor_ExitSign"]
+material = SubResource("Mat_Exit")
+size = Vector3(0.83, 0.25, 0.045)
+
+[node name="LectureHall" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hall")
+
+[node name="Shell" type="Node3D" parent="."]
+
+
+[node name="Tiers" type="Node3D" parent="."]
+
+
+[node name="AccessRamps" type="Node3D" parent="."]
+
+
+[node name="Furniture" type="Node3D" parent="."]
+
+
+[node name="TeacherZone" type="Node3D" parent="."]
+
+
+[node name="Lighting" type="Node3D" parent="."]
+
+
+[node name="FrontWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 2.25, -6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/FrontWall"]
+mesh = SubResource("Mesh_FrontWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/FrontWall"]
+shape = SubResource("Shape_FrontWall")
+
+[node name="LeftWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(-5.1, 2.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/LeftWall"]
+mesh = SubResource("Mesh_SideWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/LeftWall"]
+shape = SubResource("Shape_SideWall")
+
+[node name="RightWall" type="StaticBody3D" parent="Shell"]
+position = Vector3(5.1, 2.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/RightWall"]
+mesh = SubResource("Mesh_SideWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/RightWall"]
+shape = SubResource("Shape_SideWall")
+
+[node name="Ceiling" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 4.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/Ceiling"]
+mesh = SubResource("Mesh_Ceiling")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/Ceiling"]
+shape = SubResource("Shape_Ceiling")
+
+[node name="RearWallLeft" type="StaticBody3D" parent="Shell"]
+position = Vector3(-2.85, 2.25, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/RearWallLeft"]
+mesh = SubResource("Mesh_RearSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/RearWallLeft"]
+shape = SubResource("Shape_RearSide")
+
+[node name="RearWallRight" type="StaticBody3D" parent="Shell"]
+position = Vector3(2.85, 2.25, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/RearWallRight"]
+mesh = SubResource("Mesh_RearSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/RearWallRight"]
+shape = SubResource("Shape_RearSide")
+
+[node name="DoorHeader" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 3.675, 6.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/DoorHeader"]
+mesh = SubResource("Mesh_DoorHeader")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/DoorHeader"]
+shape = SubResource("Shape_DoorHeader")
+
+[node name="ClosedDoorPlaceholder" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 1.725, 6.03)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/ClosedDoorPlaceholder"]
+mesh = SubResource("Mesh_ClosedDoorPlaceholder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/ClosedDoorPlaceholder"]
+shape = SubResource("Shape_ClosedDoorPlaceholder")
+
+[node name="DoorFrameLeft" type="StaticBody3D" parent="Shell"]
+position = Vector3(-0.69, 1.75, 6.02)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/DoorFrameLeft"]
+mesh = SubResource("Mesh_DoorFrameSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/DoorFrameLeft"]
+shape = SubResource("Shape_DoorFrameSide")
+
+[node name="DoorFrameRight" type="StaticBody3D" parent="Shell"]
+position = Vector3(0.69, 1.75, 6.02)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/DoorFrameRight"]
+mesh = SubResource("Mesh_DoorFrameSide")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/DoorFrameRight"]
+shape = SubResource("Shape_DoorFrameSide")
+
+[node name="DoorFrameTop" type="StaticBody3D" parent="Shell"]
+position = Vector3(0, 2.88, 6.02)
+
+[node name="Mesh" type="MeshInstance3D" parent="Shell/DoorFrameTop"]
+mesh = SubResource("Mesh_DoorFrameTop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shell/DoorFrameTop"]
+shape = SubResource("Shape_DoorFrameTop")
+
+[node name="FrontFloor" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, -0.12, -4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/FrontFloor"]
+mesh = SubResource("Mesh_FrontFloor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/FrontFloor"]
+shape = SubResource("Shape_FrontFloor")
+
+[node name="Tier1" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, -0.12, -2.05)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/Tier1"]
+mesh = SubResource("Mesh_Tier1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/Tier1"]
+shape = SubResource("Shape_Tier1")
+
+[node name="Row1" parent="Furniture" instance=ExtResource("1_row")]
+position = Vector3(0, 0, -3)
+
+[node name="Tier2" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, -0.02, -0.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/Tier2"]
+mesh = SubResource("Mesh_Tier2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/Tier2"]
+shape = SubResource("Shape_Tier2")
+
+[node name="Row2" parent="Furniture" instance=ExtResource("1_row")]
+position = Vector3(0, 0.2, -1.1)
+
+[node name="Tier3" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, 0.08, 1.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/Tier3"]
+mesh = SubResource("Mesh_Tier3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/Tier3"]
+shape = SubResource("Shape_Tier3")
+
+[node name="Row3" parent="Furniture" instance=ExtResource("1_row")]
+position = Vector3(0, 0.4, 0.8)
+
+[node name="Tier4" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, 0.18, 3.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/Tier4"]
+mesh = SubResource("Mesh_Tier4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/Tier4"]
+shape = SubResource("Shape_Tier4")
+
+[node name="Row4" parent="Furniture" instance=ExtResource("1_row")]
+position = Vector3(0, 0.6, 2.7)
+
+[node name="RearLanding" type="StaticBody3D" parent="Tiers"]
+position = Vector3(0, 0.18, 5.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tiers/RearLanding"]
+mesh = SubResource("Mesh_RearLanding")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tiers/RearLanding"]
+shape = SubResource("Shape_RearLanding")
+
+[node name="Ramp1_Left" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(-4.35, 0.06182, -1.40807)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp1_Left"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp1_Left"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="Ramp1_Center" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(0, 0.06182, -1.40807)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp1_Center"]
+mesh = SubResource("Mesh_Ramp_Center")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp1_Center"]
+shape = SubResource("Shape_Ramp_Center")
+
+[node name="Ramp1_Right" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(4.35, 0.06182, -1.40807)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp1_Right"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp1_Right"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="Ramp2_Left" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(-4.35, 0.26182, 0.49193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp2_Left"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp2_Left"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="Ramp2_Center" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(0, 0.26182, 0.49193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp2_Center"]
+mesh = SubResource("Mesh_Ramp_Center")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp2_Center"]
+shape = SubResource("Shape_Ramp_Center")
+
+[node name="Ramp2_Right" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(4.35, 0.26182, 0.49193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp2_Right"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp2_Right"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="Ramp3_Left" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(-4.35, 0.46182, 2.39193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp3_Left"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp3_Left"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="Ramp3_Center" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(0, 0.46182, 2.39193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp3_Center"]
+mesh = SubResource("Mesh_Ramp_Center")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp3_Center"]
+shape = SubResource("Shape_Ramp_Center")
+
+[node name="Ramp3_Right" type="StaticBody3D" parent="AccessRamps"]
+position = Vector3(4.35, 0.46182, 2.39193)
+rotation_degrees = Vector3(-17.35402, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="AccessRamps/Ramp3_Right"]
+mesh = SubResource("Mesh_Ramp_Side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AccessRamps/Ramp3_Right"]
+shape = SubResource("Shape_Ramp_Side")
+
+[node name="TeachingDeskTop" type="StaticBody3D" parent="TeacherZone"]
+position = Vector3(2.4, 0.78, -4.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="TeacherZone/TeachingDeskTop"]
+mesh = SubResource("Mesh_TeachingDeskTop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/TeachingDeskTop"]
+shape = SubResource("Shape_TeachingDeskTop")
+
+[node name="TeachingDeskLeft" type="StaticBody3D" parent="TeacherZone"]
+position = Vector3(1.65, 0.375, -4.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="TeacherZone/TeachingDeskLeft"]
+mesh = SubResource("Mesh_TeacherSupport")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/TeachingDeskLeft"]
+shape = SubResource("Shape_TeacherSupport")
+
+[node name="TeachingDeskRight" type="StaticBody3D" parent="TeacherZone"]
+position = Vector3(3.15, 0.375, -4.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="TeacherZone/TeachingDeskRight"]
+mesh = SubResource("Mesh_TeacherSupport")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/TeachingDeskRight"]
+shape = SubResource("Shape_TeacherSupport")
+
+[node name="BoardPlaceholder" type="StaticBody3D" parent="TeacherZone"]
+position = Vector3(-2.5, 1.95, -5.95)
+
+[node name="Mesh" type="MeshInstance3D" parent="TeacherZone/BoardPlaceholder"]
+mesh = SubResource("Mesh_BoardPlaceholder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/BoardPlaceholder"]
+shape = SubResource("Shape_BoardPlaceholder")
+
+[node name="ScreenPlaceholder" type="StaticBody3D" parent="TeacherZone"]
+position = Vector3(1, 2.18, -5.95)
+
+[node name="Mesh" type="MeshInstance3D" parent="TeacherZone/ScreenPlaceholder"]
+mesh = SubResource("Mesh_ScreenPlaceholder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/ScreenPlaceholder"]
+shape = SubResource("Shape_ScreenPlaceholder")
+
+[node name="TeacherPosition" type="Marker3D" parent="TeacherZone"]
+position = Vector3(0, 0, -4.6)
+
+[node name="RoomLight1L" type="SpotLight3D" parent="Lighting"]
+position = Vector3(-2.25, 4.24, -4)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="RoomLight1R" type="SpotLight3D" parent="Lighting"]
+position = Vector3(2.25, 4.24, -4)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="RoomLight2L" type="SpotLight3D" parent="Lighting"]
+position = Vector3(-2.25, 4.24, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="RoomLight2R" type="SpotLight3D" parent="Lighting"]
+position = Vector3(2.25, 4.24, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="RoomLight3L" type="SpotLight3D" parent="Lighting"]
+position = Vector3(-2.25, 4.24, 4)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="RoomLight3R" type="SpotLight3D" parent="Lighting"]
+position = Vector3(2.25, 4.24, 4)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 1.15
+spot_range = 7.0
+spot_angle = 72.0
+spot_angle_attenuation = 0.55
+shadow_enabled = false
+
+[node name="Spawn_Default" type="Marker3D" parent="."]
+position = Vector3(0, 0.6, 5.25)
+
+
+
+[node name="WallFinish" type="Node3D" parent="."]
+
+[node name="LeftAcoustic1" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-4.965, 2.46, -4.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RightAcoustic1" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(4.965, 2.46, -4.4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LeftAcoustic2" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-4.965, 2.46, -1.55)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RightAcoustic2" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(4.965, 2.46, -1.55)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LeftAcoustic3" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-4.965, 2.46, 1.3)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RightAcoustic3" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(4.965, 2.46, 1.3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="LeftAcoustic4" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-4.965, 2.46, 4.15)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RightAcoustic4" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(4.965, 2.46, 4.15)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="RearLeft" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-3.35, 2.46, 5.965)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="RearRight" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(3.35, 2.46, 5.965)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="FrontLeft" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(-4.38, 2.32, -5.965)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.46, 1.04, 1)
+
+[node name="FrontRight" parent="WallFinish" instance=ExtResource("2_panel")]
+position = Vector3(4.38, 2.32, -5.965)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.46, 1.04, 1)
+
+[node name="LeftCove" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 4.16, 0)
+mesh = SubResource("Decor_Cove")
+
+[node name="LeftRail" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 4.24, 0)
+mesh = SubResource("Decor_CoveTrim")
+
+[node name="LeftSkirting1" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.05, -2.05)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="LeftSkirting2" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.25, -0.15)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="LeftSkirting3" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.45, 1.75)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="LeftSkirting4" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.65, 3.65)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="LeftFrontSkirting" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.05, -4.5)
+mesh = SubResource("Decor_FrontSkirting")
+
+[node name="LeftRearSkirting" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-4.962, 0.65, 5.3)
+mesh = SubResource("Decor_RearSkirting")
+
+[node name="RightCove" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 4.16, 0)
+mesh = SubResource("Decor_Cove")
+
+[node name="RightRail" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 4.24, 0)
+mesh = SubResource("Decor_CoveTrim")
+
+[node name="RightSkirting1" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.05, -2.05)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="RightSkirting2" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.25, -0.15)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="RightSkirting3" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.45, 1.75)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="RightSkirting4" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.65, 3.65)
+mesh = SubResource("Decor_TierSkirting")
+
+[node name="RightFrontSkirting" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.05, -4.5)
+mesh = SubResource("Decor_FrontSkirting")
+
+[node name="RightRearSkirting" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(4.962, 0.65, 5.3)
+mesh = SubResource("Decor_RearSkirting")
+
+[node name="CeilingFinish" type="Node3D" parent="."]
+
+[node name="LeftWoodRaft" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.25, 4.405, -0.25)
+mesh = SubResource("Decor_CeilingRaft")
+
+[node name="LeftRaftTrimL" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-3.65, 4.33, -0.25)
+mesh = SubResource("Decor_RaftTrim")
+
+[node name="LeftFixtureLA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.31, -3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserLA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.272, -3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="LeftFixtureLB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.31, 0)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserLB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.272, 0)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="LeftFixtureLC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.31, 3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserLC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-2.91, 4.272, 3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="LeftRaftTrimR" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-0.85, 4.33, -0.25)
+mesh = SubResource("Decor_RaftTrim")
+
+[node name="LeftFixtureRA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.31, -3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserRA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.272, -3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="LeftFixtureRB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.31, 0)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserRB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.272, 0)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="LeftFixtureRC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.31, 3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="LeftDiffuserRC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(-1.59, 4.272, 3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightWoodRaft" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.25, 4.405, -0.25)
+mesh = SubResource("Decor_CeilingRaft")
+
+[node name="RightRaftTrimL" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(0.85, 4.33, -0.25)
+mesh = SubResource("Decor_RaftTrim")
+
+[node name="RightFixtureLA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.31, -3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserLA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.272, -3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightFixtureLB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.31, 0)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserLB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.272, 0)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightFixtureLC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.31, 3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserLC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(1.59, 4.272, 3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightRaftTrimR" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(3.65, 4.33, -0.25)
+mesh = SubResource("Decor_RaftTrim")
+
+[node name="RightFixtureRA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.31, -3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserRA" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.272, -3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightFixtureRB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.31, 0)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserRB" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.272, 0)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="RightFixtureRC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.31, 3.2)
+mesh = SubResource("Decor_Fixture")
+
+[node name="RightDiffuserRC" type="MeshInstance3D" parent="CeilingFinish"]
+position = Vector3(2.91, 4.272, 3.2)
+mesh = SubResource("Decor_Diffuser")
+
+[node name="Riser1L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.098, -1.109)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge1L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.188, -1.125)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="Riser1R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.098, -1.109)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge1R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.188, -1.125)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="Riser2L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.298, 0.791)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge2L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.388, 0.775)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="Riser2R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.298, 0.791)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge2R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.388, 0.775)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="Riser3L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.498, 2.691)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge3L" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(-2.15, 0.588, 2.675)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="Riser3R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.498, 2.691)
+mesh = SubResource("Decor_Riser")
+
+[node name="StepEdge3R" type="MeshInstance3D" parent="WallFinish"]
+position = Vector3(2.15, 0.588, 2.675)
+mesh = SubResource("Decor_StepEdge")
+
+[node name="TeacherFinish" type="Node3D" parent="."]
+
+[node name="BoardFrame" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(-2.5, 1.95, -5.965)
+mesh = SubResource("Decor_BoardFrame")
+
+[node name="BoardTray" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(-2.5, 1.22, -5.86)
+mesh = SubResource("Decor_BoardTray")
+
+[node name="ScreenFrame" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(1, 2.18, -5.965)
+mesh = SubResource("Decor_ScreenFrame")
+
+[node name="ScreenLowerRail" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(1, 1.14, -5.885)
+mesh = SubResource("Decor_ScreenLowerRail")
+
+[node name="FrontWoodHeader" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(0, 3.55, -5.95)
+mesh = SubResource("Decor_FrontWoodHeader")
+
+[node name="FrontWallWash" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(0, 3.39, -5.91)
+mesh = SubResource("Decor_FrontWallWash")
+
+[node name="TeacherDeskApron" type="MeshInstance3D" parent="TeacherFinish"]
+position = Vector3(2.4, 0.45, -4.38)
+mesh = SubResource("Decor_TeacherDeskApron")
+
+[node name="EntranceFinish" type="Node3D" parent="."]
+
+[node name="DoorHandlePlate" type="MeshInstance3D" parent="EntranceFinish"]
+position = Vector3(0.51, 1.65, 5.965)
+mesh = SubResource("Decor_DoorHandlePlate")
+
+[node name="DoorHandle" type="MeshInstance3D" parent="EntranceFinish"]
+position = Vector3(0.445, 1.65, 5.925)
+mesh = SubResource("Decor_DoorHandle")
+
+[node name="ExitSign" type="MeshInstance3D" parent="EntranceFinish"]
+position = Vector3(0, 3.13, 5.965)
+mesh = SubResource("Decor_ExitSign")
+
+[node name="ExitLabel" type="Label3D" parent="EntranceFinish"]
+position = Vector3(0, 3.13, 5.937)
+rotation_degrees = Vector3(0, 180, 0)
+text = "ВЫХОД"
+font_size = 52
+pixel_size = 0.0034
+outline_size = 0
+modulate = Color(0.94, 0.98, 0.94, 1)
+
+

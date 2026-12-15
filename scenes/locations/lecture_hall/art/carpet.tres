@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+noise_type = 0
+frequency = 0.36
+
+[sub_resource type="Gradient" id="Gradient"]
+colors = PackedColorArray(0.36, 0.37, 0.36, 1, 0.45, 0.46, 0.45, 1)
+
+[sub_resource type="NoiseTexture2D" id="Texture"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("Noise")
+color_ramp = SubResource("Gradient")
+
+[resource]
+albedo_texture = SubResource("Texture")
+roughness = 0.98
+uv1_scale = Vector3(9, 9, 1)

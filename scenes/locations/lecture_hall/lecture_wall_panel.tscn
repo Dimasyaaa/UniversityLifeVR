@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/acoustic_slats.obj" id="1_slats"]
+[ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/oak.tres" id="2_wood"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Felt"]
+albedo_color = Color(0.19, 0.18, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Mesh_Backing"]
+material = SubResource("Mat_Felt")
+size = Vector3(1.94, 3.02, 0.025)
+
+[node name="AcousticPanel" type="Node3D"]
+
+[node name="Backing" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_Backing")
+
+[node name="WoodSlats" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_slats")
+material_override = ExtResource("2_wood")

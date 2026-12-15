@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/seat_cushion.obj" id="1_seat"]
+[ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/back_cushion.obj" id="2_back"]
+[ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/fabric.tres" id="3_fabric"]
+
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+metallic = 0.42
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="Shape_Seat"]
+size = Vector3(0.48, 0.08, 0.48)
+
+[sub_resource type="BoxShape3D" id="Shape_Back"]
+size = Vector3(0.48, 0.42, 0.07)
+
+[sub_resource type="CylinderMesh" id="Mesh_Leg"]
+material = SubResource("Mat_Metal")
+top_radius = 0.021
+bottom_radius = 0.017
+height = 0.42
+radial_segments = 10
+rings = 1
+
+[node name="LectureChair" type="Node3D"]
+
+
+[node name="Seat" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.46, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Seat"]
+mesh = ExtResource("1_seat")
+material_override = ExtResource("3_fabric")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Seat"]
+shape = SubResource("Shape_Seat")
+
+[node name="Backrest" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.7, 0.21)
+
+[node name="Mesh" type="MeshInstance3D" parent="Backrest"]
+mesh = ExtResource("2_back")
+material_override = ExtResource("3_fabric")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Backrest"]
+shape = SubResource("Shape_Back")
+
+[node name="Leg_LF" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19, 0.21, -0.19)
+mesh = SubResource("Mesh_Leg")
+
+[node name="Leg_LB" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19, 0.21, 0.19)
+mesh = SubResource("Mesh_Leg")
+
+[node name="Leg_RF" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 0.21, -0.19)
+mesh = SubResource("Mesh_Leg")
+
+[node name="Leg_RB" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 0.21, 0.19)
+mesh = SubResource("Mesh_Leg")
+
+[node name="SeatPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.5, 0)
+
+[node name="StandPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.62)
+
+
