@@ -3,6 +3,7 @@
 [ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/seat_cushion.obj" id="1_seat"]
 [ext_resource type="ArrayMesh" path="res://scenes/locations/lecture_hall/art/back_cushion.obj" id="2_back"]
 [ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/fabric.tres" id="3_fabric"]
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_chair.gd" id="4_chair"]
 
 
 [sub_resource type="StandardMaterial3D" id="Mat_Metal"]
@@ -24,10 +25,19 @@ height = 0.42
 radial_segments = 10
 rings = 1
 
+[sub_resource type="StandardMaterial3D" id="Mat_Highlight"]
+transparency = 1
+albedo_color = Color(1, 0.72, 0.31, 0.38)
+emission_enabled = true
+emission = Color(1, 0.65, 0.2, 1)
+emission_energy_multiplier = 0.8
+
 [node name="LectureChair" type="Node3D"]
+script = ExtResource("4_chair")
+highlight_material = SubResource("Mat_Highlight")
 
 
-[node name="Seat" type="StaticBody3D" parent="."]
+[node name="Seat" type="StaticBody3D" parent="." groups=["interactable"]]
 position = Vector3(0, 0.46, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Seat"]
@@ -37,7 +47,7 @@ material_override = ExtResource("3_fabric")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Seat"]
 shape = SubResource("Shape_Seat")
 
-[node name="Backrest" type="StaticBody3D" parent="."]
+[node name="Backrest" type="StaticBody3D" parent="." groups=["interactable"]]
 position = Vector3(0, 0.7, 0.21)
 
 [node name="Mesh" type="MeshInstance3D" parent="Backrest"]
@@ -68,5 +78,20 @@ position = Vector3(0, 0.5, 0)
 
 [node name="StandPoint" type="Marker3D" parent="."]
 position = Vector3(0, 0, 0.62)
+
+[node name="SeatAnchor" type="Marker3D" parent="."]
+
+[node name="SeatEyeTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.18, -0.015)
+
+[node name="SeatHint" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 1.03, 0.02)
+billboard = 1
+text = "Сесть"
+pixel_size = 0.00145
+font_size = 34
+outline_size = 4
+modulate = Color(1, 0.87, 0.57, 1)
 
 

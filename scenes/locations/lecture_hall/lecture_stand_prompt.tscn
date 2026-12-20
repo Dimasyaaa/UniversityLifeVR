@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.16, 0.17, 0.18, 0.96)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+bg_color = Color(0.24, 0.25, 0.26, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="HoverStyle"]
+bg_color = Color(0.45, 0.32, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="StandPrompt" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 468.0
+offset_bottom = 104.0
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Stand" type="Button" parent="Panel"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("HoverStyle")
+theme_override_styles/pressed = SubResource("HoverStyle")
+theme_override_styles/disabled = SubResource("ButtonStyle")
+text = "Встать"

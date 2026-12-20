@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_wall_panel.tscn" id="2_panel"]
 [ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/oak.tres" id="3_oak"]
 [ext_resource type="Material" path="res://scenes/locations/lecture_hall/art/carpet.tres" id="4_carpet"]
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_seating.gd" id="5_seating"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="6_screen"]
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_stand_prompt.tscn" id="7_stand"]
 
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_row.tscn" id="1_row"]
 
@@ -292,6 +295,12 @@ size = Vector3(0.15, 0.027, 0.055)
 [sub_resource type="BoxMesh" id="Decor_ExitSign"]
 material = SubResource("Mat_Exit")
 size = Vector3(0.83, 0.25, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandPromptMaterial"]
+shading_mode = 0
+transparency = 1
+cull_mode = 2
+render_priority = 1
 
 [node name="LectureHall" type="Node3D"]
 
@@ -1023,5 +1032,19 @@ font_size = 52
 pixel_size = 0.0034
 outline_size = 0
 modulate = Color(0.94, 0.98, 0.94, 1)
+
+[node name="Seating" type="Node3D" parent="."]
+script = ExtResource("5_seating")
+
+[node name="StandPrompt" parent="Seating" instance=ExtResource("6_screen")]
+visible = false
+enabled = false
+screen_size = Vector2(0.32, 0.075)
+collision_layer = 4194304
+scene = ExtResource("7_stand")
+viewport_size = Vector2(480, 112)
+input_keyboard = false
+unshaded = true
+material = SubResource("StandPromptMaterial")
 
 
