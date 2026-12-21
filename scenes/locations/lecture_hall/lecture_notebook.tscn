@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_notebook.gd" id="1_notebook"]
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_pen.gd" id="2_pen"]
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_page_tab.gd" id="3_tab"]
+
+[sub_resource type="StandardMaterial3D" id="CoverMaterial"]
+albedo_color = Color(0.11, 0.24, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="PaperMaterial"]
+albedo_color = Color(0.93, 0.89, 0.78, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="PenMaterial"]
+albedo_color = Color(0.12, 0.28, 0.46, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="MetalMaterial"]
+albedo_color = Color(0.67, 0.69, 0.71, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BookBase"]
+material = SubResource("PaperMaterial")
+size = Vector3(0.303, 0.012, 0.228)
+
+[sub_resource type="BoxMesh" id="BookCover"]
+material = SubResource("CoverMaterial")
+size = Vector3(0.309, 0.004, 0.234)
+
+[sub_resource type="QuadMesh" id="Page"]
+size = Vector2(0.3, 0.225)
+
+[sub_resource type="BoxShape3D" id="BookShape"]
+size = Vector3(0.31, 0.025, 0.235)
+
+[sub_resource type="StandardMaterial3D" id="TabMaterial"]
+albedo_color = Color(0.26, 0.43, 0.41, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="TabMesh"]
+material = SubResource("TabMaterial")
+size = Vector3(0.102, 0.01, 0.056)
+
+[sub_resource type="BoxShape3D" id="TabShape"]
+size = Vector3(0.102, 0.02, 0.056)
+
+[sub_resource type="CylinderMesh" id="PenBarrel"]
+material = SubResource("PenMaterial")
+top_radius = 0.0055
+bottom_radius = 0.005
+height = 0.137
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="PenNib"]
+material = SubResource("MetalMaterial")
+top_radius = 0.005
+bottom_radius = 0.001
+height = 0.018
+radial_segments = 10
+
+[sub_resource type="CapsuleShape3D" id="PenShape"]
+radius = 0.009
+height = 0.155
+
+[node name="Notebook" type="Node3D"]
+visible = false
+script = ExtResource("1_notebook")
+
+[node name="Book" type="StaticBody3D" parent="." groups=["interactable"]]
+position = Vector3(-0.06, 0.045, 0)
+rotation_degrees = Vector3(21, 0, 0)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Book"]
+position = Vector3(0, 0.013, 0)
+shape = SubResource("BookShape")
+
+[node name="PaperBlock" type="MeshInstance3D" parent="Book"]
+position = Vector3(0, 0.007, 0)
+mesh = SubResource("BookBase")
+
+[node name="CoverHinge" type="Node3D" parent="Book"]
+position = Vector3(-0.1545, 0.017, 0)
+
+[node name="Cover" type="MeshInstance3D" parent="Book/CoverHinge"]
+position = Vector3(0.1545, 0, 0)
+mesh = SubResource("BookCover")
+
+[node name="Title" type="Label3D" parent="Book/CoverHinge/Cover"]
+position = Vector3(0, 0.003, -0.04)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "КОНСПЕКТ"
+font_size = 36
+pixel_size = 0.00035
+outline_size = 0
+modulate = Color(0.96, 0.89, 0.72, 1)
+
+[node name="PageHinge" type="Node3D" parent="Book"]
+position = Vector3(-0.15, 0.014, 0)
+
+[node name="Page" type="MeshInstance3D" parent="Book/PageHinge"]
+visible = false
+position = Vector3(0.15, 0, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Page")
+
+[node name="PageControls" type="Node3D" parent="Book"]
+
+[node name="PageNumber" type="Label3D" parent="Book/PageControls"]
+visible = false
+position = Vector3(-0.309, 0.022, -0.018)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "Лист 1"
+font_size = 36
+pixel_size = 0.00085
+outline_size = 0
+modulate = Color(1, 0.95, 0.80, 1)
+
+[node name="Previous" type="StaticBody3D" parent="Book/PageControls" groups=["interactable"]]
+visible = false
+position = Vector3(-0.387, 0.025, 0.067)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_tab")
+direction = -1
+
+[node name="Shape" type="CollisionShape3D" parent="Book/PageControls/Previous"]
+shape = SubResource("TabShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Book/PageControls/Previous"]
+mesh = SubResource("TabMesh")
+
+[node name="Arrow" type="Label3D" parent="Book/PageControls/Previous"]
+position = Vector3(0, 0.006, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "←"
+font_size = 40
+pixel_size = 0.0011
+outline_size = 0
+
+[node name="Next" type="StaticBody3D" parent="Book/PageControls" groups=["interactable"]]
+visible = false
+position = Vector3(-0.232, 0.025, 0.067)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_tab")
+
+[node name="Shape" type="CollisionShape3D" parent="Book/PageControls/Next"]
+shape = SubResource("TabShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Book/PageControls/Next"]
+mesh = SubResource("TabMesh")
+
+[node name="Arrow" type="Label3D" parent="Book/PageControls/Next"]
+position = Vector3(0, 0.006, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "→"
+font_size = 40
+pixel_size = 0.0011
+outline_size = 0
+
+[node name="Pen" type="RigidBody3D" parent="." groups=["grabbable"]]
+position = Vector3(0.153, 0.007, 0)
+rotation_degrees = Vector3(90, 0, 0)
+collision_layer = 0
+collision_mask = 0
+freeze = true
+freeze_mode = 1
+script = ExtResource("2_pen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pen"]
+shape = SubResource("PenShape")
+
+[node name="Barrel" type="MeshInstance3D" parent="Pen"]
+position = Vector3(0, 0.007, 0)
+mesh = SubResource("PenBarrel")
+
+[node name="Nib" type="MeshInstance3D" parent="Pen"]
+position = Vector3(0, -0.0705, 0)
+mesh = SubResource("PenNib")
+
+[node name="Tip" type="Marker3D" parent="Pen"]
+position = Vector3(0, -0.0795, 0)
