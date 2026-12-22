@@ -1,0 +1,387 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lecture_hall/lecture_teacher.gd" id="1_teacher"]
+
+[sub_resource type="StandardMaterial3D" id="Jacket"]
+albedo_color = Color(0.19, 0.28, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Trousers"]
+albedo_color = Color(0.116, 0.135, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Shoes"]
+albedo_color = Color(0.095, 0.087, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Skin"]
+albedo_color = Color(0.79, 0.56, 0.41, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Hair"]
+albedo_color = Color(0.21, 0.15, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Shirt"]
+albedo_color = Color(0.93, 0.91, 0.83, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Tie"]
+albedo_color = Color(0.56, 0.25, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Pupil"]
+albedo_color = Color(0.105, 0.086, 0.067, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.13, 0.14, 0.14, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mouth"]
+albedo_color = Color(0.42, 0.24, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Torso"]
+material = SubResource("Jacket")
+top_radius = 0.193
+bottom_radius = 0.153
+height = 0.49
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="Sleeve"]
+material = SubResource("Jacket")
+radius = 0.061
+height = 0.3
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="Forearm"]
+material = SubResource("Jacket")
+radius = 0.049
+height = 0.25
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="Leg"]
+material = SubResource("Trousers")
+radius = 0.071
+height = 0.82
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Shoe"]
+material = SubResource("Shoes")
+radius = 0.075
+height = 0.105
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+material = SubResource("Skin")
+radius = 0.108
+height = 0.25
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="HairMesh"]
+material = SubResource("Hair")
+radius = 0.112
+height = 0.143
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="HairBack"]
+material = SubResource("Hair")
+radius = 0.106
+height = 0.166
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SweptFringe"]
+material = SubResource("Hair")
+radius = 0.075
+height = 0.067
+radial_segments = 16
+rings = 7
+
+[sub_resource type="SphereMesh" id="Ear"]
+material = SubResource("Skin")
+radius = 0.023
+height = 0.055
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="Nose"]
+material = SubResource("Skin")
+radius = 0.022
+height = 0.047
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="Palm"]
+material = SubResource("Skin")
+radius = 0.042
+height = 0.107
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="WhiteEye"]
+material = SubResource("Shirt")
+radius = 0.017
+height = 0.024
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="Eye"]
+material = SubResource("Pupil")
+radius = 0.009
+height = 0.015
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="Neck"]
+material = SubResource("Skin")
+top_radius = 0.052
+bottom_radius = 0.066
+height = 0.12
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="Collar"]
+material = SubResource("Shirt")
+size = Vector3(0.07, 0.062, 0.018)
+
+[sub_resource type="BoxMesh" id="TieMesh"]
+material = SubResource("Tie")
+size = Vector3(0.036, 0.14, 0.015)
+
+[sub_resource type="BoxMesh" id="MouthMesh"]
+material = SubResource("Mouth")
+size = Vector3(0.038, 0.005, 0.006)
+
+[sub_resource type="BoxMesh" id="Eyebrow"]
+material = SubResource("Hair")
+size = Vector3(0.033, 0.006, 0.009)
+
+[sub_resource type="BoxMesh" id="GlassesBar"]
+material = SubResource("Frame")
+size = Vector3(0.055, 0.0036, 0.007)
+
+[sub_resource type="BoxMesh" id="GlassesSide"]
+material = SubResource("Frame")
+size = Vector3(0.0036, 0.034, 0.007)
+
+[sub_resource type="BoxMesh" id="GlassesBridge"]
+material = SubResource("Frame")
+size = Vector3(0.026, 0.005, 0.007)
+
+[sub_resource type="CapsuleShape3D" id="BodyShape"]
+radius = 0.22
+height = 1.75
+
+[node name="LectureTeacher" type="StaticBody3D"]
+script = ExtResource("1_teacher")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("BodyShape")
+
+[node name="Jacket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.185, 0)
+scale = Vector3(1, 1, 0.69)
+mesh = SubResource("Torso")
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.475, 0)
+mesh = SubResource("Neck")
+
+[node name="Tie" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.327, 0.132)
+rotation_degrees = Vector3(-8, 0, 0)
+mesh = SubResource("TieMesh")
+
+[node name="LeftCollar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.046, 1.395, 0.129)
+rotation_degrees = Vector3(-10, 0, -28)
+mesh = SubResource("Collar")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.078, 0.522, 0)
+rotation_degrees = Vector3(0, 0, -2)
+scale = Vector3(1, 1, 0.9)
+mesh = SubResource("Leg")
+
+[node name="LeftShoe" type="MeshInstance3D" parent="."]
+position = Vector3(-0.085, 0.053, 0.051)
+scale = Vector3(1, 1, 1.65)
+mesh = SubResource("Shoe")
+
+[node name="RightCollar" type="MeshInstance3D" parent="."]
+position = Vector3(0.046, 1.395, 0.129)
+rotation_degrees = Vector3(-10, 0, 28)
+mesh = SubResource("Collar")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.078, 0.522, 0)
+rotation_degrees = Vector3(0, 0, 2)
+scale = Vector3(1, 1, 0.9)
+mesh = SubResource("Leg")
+
+[node name="RightShoe" type="MeshInstance3D" parent="."]
+position = Vector3(0.085, 0.053, 0.051)
+scale = Vector3(1, 1, 1.65)
+mesh = SubResource("Shoe")
+
+[node name="GestureArm" type="Node3D" parent="."]
+position = Vector3(0.172, 1.385, 0)
+rotation_degrees = Vector3(-8, 0, 12)
+
+[node name="RestArm" type="Node3D" parent="."]
+position = Vector3(-0.172, 1.385, 0)
+rotation_degrees = Vector3(-6, 0, -10)
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="GestureArm"]
+position = Vector3(0, -0.11, 0)
+mesh = SubResource("Sleeve")
+
+[node name="Forearm" type="MeshInstance3D" parent="GestureArm"]
+position = Vector3(0, -0.335, 0.036)
+rotation_degrees = Vector3(-16, 0, 0)
+mesh = SubResource("Forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="GestureArm"]
+position = Vector3(0, -0.465, 0.065)
+rotation_degrees = Vector3(-16, 0, 0)
+scale = Vector3(0.82, 1, 0.59)
+mesh = SubResource("Palm")
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="RestArm"]
+position = Vector3(0, -0.11, 0)
+mesh = SubResource("Sleeve")
+
+[node name="Forearm" type="MeshInstance3D" parent="RestArm"]
+position = Vector3(0, -0.335, 0.036)
+rotation_degrees = Vector3(-16, 0, 0)
+mesh = SubResource("Forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="RestArm"]
+position = Vector3(0, -0.465, 0.065)
+rotation_degrees = Vector3(-16, 0, 0)
+scale = Vector3(0.82, 1, 0.59)
+mesh = SubResource("Palm")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.589, 0)
+
+[node name="Face" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.96, 1, 0.92)
+mesh = SubResource("HeadMesh")
+
+[node name="Hair" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.075, 0.001)
+rotation_degrees = Vector3(0, 0, -6)
+scale = Vector3(1, 1, 0.98)
+mesh = SubResource("HairMesh")
+
+[node name="BackHair" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.023, -0.052)
+scale = Vector3(1, 1, 0.62)
+mesh = SubResource("HairBack")
+
+[node name="Fringe" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.025, 0.079, 0.079)
+rotation_degrees = Vector3(-4, -10, 18)
+scale = Vector3(1, 1, 0.40)
+mesh = SubResource("SweptFringe")
+[node name="Nose" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, -0.01, 0.096)
+scale = Vector3(0.7, 1, 0.82)
+mesh = SubResource("Nose")
+
+[node name="Mouth" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, -0.052, 0.09)
+mesh = SubResource("MouthMesh")
+
+[node name="Narration" type="AudioStreamPlayer3D" parent="Head/Mouth"]
+volume_db = -4.0
+unit_size = 10.0
+max_db = -4.0
+
+[node name="Bridge" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.019, 0.11)
+mesh = SubResource("GlassesBridge")
+
+[node name="LeftEar" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.101, -0.012, 0)
+scale = Vector3(0.6, 1, 0.67)
+mesh = SubResource("Ear")
+
+[node name="LeftWhiteEye" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.043, 0.019, 0.086)
+scale = Vector3(0.9, 0.65, 0.61)
+mesh = SubResource("WhiteEye")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.043, 0.019, 0.097)
+scale = Vector3(0.77, 0.75, 0.61)
+mesh = SubResource("Eye")
+
+[node name="LeftEyebrow" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.043, 0.046, 0.087)
+rotation_degrees = Vector3(0, 0, -6)
+mesh = SubResource("Eyebrow")
+
+[node name="LeftUpperRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.043, 0.035, 0.103)
+mesh = SubResource("GlassesBar")
+
+[node name="LeftLowerRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.043, 0.002999999999999999, 0.103)
+mesh = SubResource("GlassesBar")
+
+[node name="LeftInnerRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.068, 0.019, 0.103)
+mesh = SubResource("GlassesSide")
+
+[node name="LeftOuterRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.017999999999999995, 0.019, 0.103)
+mesh = SubResource("GlassesSide")
+
+[node name="RightEar" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.101, -0.012, 0)
+scale = Vector3(0.6, 1, 0.67)
+mesh = SubResource("Ear")
+
+[node name="RightWhiteEye" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.043, 0.019, 0.086)
+scale = Vector3(0.9, 0.65, 0.61)
+mesh = SubResource("WhiteEye")
+
+[node name="RightEye" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.043, 0.019, 0.097)
+scale = Vector3(0.77, 0.75, 0.61)
+mesh = SubResource("Eye")
+
+[node name="RightEyebrow" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.043, 0.046, 0.087)
+rotation_degrees = Vector3(0, 0, 6)
+mesh = SubResource("Eyebrow")
+
+[node name="RightUpperRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.043, 0.035, 0.103)
+mesh = SubResource("GlassesBar")
+
+[node name="RightLowerRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.043, 0.002999999999999999, 0.103)
+mesh = SubResource("GlassesBar")
+
+[node name="RightInnerRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.017999999999999995, 0.019, 0.103)
+mesh = SubResource("GlassesSide")
+
+[node name="RightOuterRim" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.068, 0.019, 0.103)
+mesh = SubResource("GlassesSide")

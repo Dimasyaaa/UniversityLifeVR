@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="6_screen"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_stand_prompt.tscn" id="7_stand"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_notebook.tscn" id="8_notebook"]
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_teacher.tscn" id="9_teacher"]
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_projection.tscn" id="10_projection"]
 
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_row.tscn" id="1_row"]
 
@@ -165,17 +167,17 @@ size = Vector3(0.08, 0.75, 0.6)
 
 [sub_resource type="BoxMesh" id="Mesh_BoardPlaceholder"]
 material = SubResource("Mat_Board")
-size = Vector3(2.9, 1.4, 0.08)
+size = Vector3(3.45, 1.84, 0.08)
 
 [sub_resource type="BoxShape3D" id="Shape_BoardPlaceholder"]
-size = Vector3(2.9, 1.4, 0.08)
+size = Vector3(3.45, 1.84, 0.08)
 
 [sub_resource type="BoxMesh" id="Mesh_ScreenPlaceholder"]
 material = SubResource("Mat_Screen")
-size = Vector3(3.7, 2.05, 0.07)
+size = Vector3(4.55, 2.44, 0.07)
 
 [sub_resource type="BoxShape3D" id="Shape_ScreenPlaceholder"]
-size = Vector3(3.7, 2.05, 0.07)
+size = Vector3(4.55, 2.44, 0.07)
 
 [sub_resource type="StandardMaterial3D" id="Mat_Trim"]
 albedo_color = Color(0.16, 0.17, 0.17, 1)
@@ -259,19 +261,19 @@ size = Vector3(3.1, 0.019, 0.028)
 
 [sub_resource type="BoxMesh" id="Decor_BoardFrame"]
 material = SubResource("Mat_Trim")
-size = Vector3(2.99, 1.49, 0.06)
+size = Vector3(3.54, 1.93, 0.06)
 
 [sub_resource type="BoxMesh" id="Decor_BoardTray"]
 material = SubResource("Mat_Handle")
-size = Vector3(2.9, 0.045, 0.12)
+size = Vector3(3.45, 0.045, 0.12)
 
 [sub_resource type="BoxMesh" id="Decor_ScreenFrame"]
 material = SubResource("Mat_Trim")
-size = Vector3(3.8, 2.15, 0.065)
+size = Vector3(4.65, 2.54, 0.065)
 
 [sub_resource type="BoxMesh" id="Decor_ScreenLowerRail"]
 material = SubResource("Mat_Trim")
-size = Vector3(3.66, 0.045, 0.06)
+size = Vector3(4.51, 0.045, 0.06)
 
 [sub_resource type="BoxMesh" id="Decor_FrontWoodHeader"]
 material = ExtResource("3_oak")
@@ -610,7 +612,7 @@ mesh = SubResource("Mesh_TeacherSupport")
 shape = SubResource("Shape_TeacherSupport")
 
 [node name="BoardPlaceholder" type="StaticBody3D" parent="TeacherZone"]
-position = Vector3(-2.5, 1.95, -5.95)
+position = Vector3(-2.55, 2.31, -5.95)
 
 [node name="Mesh" type="MeshInstance3D" parent="TeacherZone/BoardPlaceholder"]
 mesh = SubResource("Mesh_BoardPlaceholder")
@@ -619,7 +621,7 @@ mesh = SubResource("Mesh_BoardPlaceholder")
 shape = SubResource("Shape_BoardPlaceholder")
 
 [node name="ScreenPlaceholder" type="StaticBody3D" parent="TeacherZone"]
-position = Vector3(1, 2.18, -5.95)
+position = Vector3(1.61, 2.31, -5.95)
 
 [node name="Mesh" type="MeshInstance3D" parent="TeacherZone/ScreenPlaceholder"]
 mesh = SubResource("Mesh_ScreenPlaceholder")
@@ -627,8 +629,32 @@ mesh = SubResource("Mesh_ScreenPlaceholder")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TeacherZone/ScreenPlaceholder"]
 shape = SubResource("Shape_ScreenPlaceholder")
 
+[node name="LectureProjection" parent="TeacherZone/ScreenPlaceholder" instance=ExtResource("10_projection")]
+position = Vector3(0, 0, 0.043)
+
 [node name="TeacherPosition" type="Marker3D" parent="TeacherZone"]
-position = Vector3(0, 0, -4.6)
+position = Vector3(4.06, 0, -4.8)
+
+[node name="Teacher" parent="TeacherZone/TeacherPosition" instance=ExtResource("9_teacher")]
+seating_path = NodePath("../../../Seating")
+board_path = NodePath("../../LectureCaption")
+projection_path = NodePath("../../ScreenPlaceholder/LectureProjection")
+
+[node name="LectureTitle" type="Label3D" parent="TeacherZone"]
+position = Vector3(-2.55, 2.93, -5.90)
+text = "КОНСПЕКТ"
+font_size = 58
+pixel_size = 0.0048
+outline_size = 0
+modulate = Color(0.94, 0.91, 0.76, 1)
+
+[node name="LectureCaption" type="Label3D" parent="TeacherZone"]
+position = Vector3(-2.55, 2.16, -5.90)
+text = "Сядьте за парту"
+font_size = 46
+pixel_size = 0.00535
+outline_size = 0
+modulate = Color(0.97, 0.96, 0.87, 1)
 
 [node name="RoomLight1L" type="SpotLight3D" parent="Lighting"]
 position = Vector3(-2.25, 4.24, -4)
@@ -738,9 +764,9 @@ position = Vector3(3.35, 2.46, 5.965)
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="FrontLeft" parent="WallFinish" instance=ExtResource("2_panel")]
-position = Vector3(-4.38, 2.32, -5.965)
+position = Vector3(-4.62, 2.32, -5.965)
 rotation_degrees = Vector3(0, 0, 0)
-scale = Vector3(0.46, 1.04, 1)
+scale = Vector3(0.29, 1.04, 1)
 
 [node name="FrontRight" parent="WallFinish" instance=ExtResource("2_panel")]
 position = Vector3(4.38, 2.32, -5.965)
@@ -984,27 +1010,27 @@ mesh = SubResource("Decor_StepEdge")
 [node name="TeacherFinish" type="Node3D" parent="."]
 
 [node name="BoardFrame" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(-2.5, 1.95, -5.965)
+position = Vector3(-2.55, 2.31, -5.965)
 mesh = SubResource("Decor_BoardFrame")
 
 [node name="BoardTray" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(-2.5, 1.22, -5.86)
+position = Vector3(-2.55, 1.36, -5.86)
 mesh = SubResource("Decor_BoardTray")
 
 [node name="ScreenFrame" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(1, 2.18, -5.965)
+position = Vector3(1.61, 2.31, -5.965)
 mesh = SubResource("Decor_ScreenFrame")
 
 [node name="ScreenLowerRail" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(1, 1.14, -5.885)
+position = Vector3(1.61, 1.08, -5.885)
 mesh = SubResource("Decor_ScreenLowerRail")
 
 [node name="FrontWoodHeader" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(0, 3.55, -5.95)
+position = Vector3(0, 3.90, -5.95)
 mesh = SubResource("Decor_FrontWoodHeader")
 
 [node name="FrontWallWash" type="MeshInstance3D" parent="TeacherFinish"]
-position = Vector3(0, 3.39, -5.91)
+position = Vector3(0, 3.74, -5.91)
 mesh = SubResource("Decor_FrontWallWash")
 
 [node name="TeacherDeskApron" type="MeshInstance3D" parent="TeacherFinish"]

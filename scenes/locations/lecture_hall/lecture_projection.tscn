@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/locations/lecture_hall/art/lecture_tartan_ribbon.webp" id="1_ribbon"]
+[ext_resource type="Texture2D" path="res://scenes/locations/lecture_hall/art/lecture_rgb_subpixels.png" id="2_subpixels"]
+
+[sub_resource type="StandardMaterial3D" id="ScreenMaterial"]
+shading_mode = 0
+albedo_color = Color(0.92, 0.96, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="AccentMaterial"]
+shading_mode = 0
+albedo_color = Color(0.80, 0.89, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="DarkSurround"]
+shading_mode = 0
+albedo_color = Color(0.1490196, 0.1490196, 0.1490196, 1)
+
+[sub_resource type="StandardMaterial3D" id="LightSurround"]
+shading_mode = 0
+albedo_color = Color(0.8705882, 0.8705882, 0.8705882, 1)
+
+[sub_resource type="StandardMaterial3D" id="SampleGray"]
+shading_mode = 0
+albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="QuadMesh" id="ScreenQuad"]
+material = SubResource("ScreenMaterial")
+size = Vector2(4.51, 2.40)
+
+[sub_resource type="QuadMesh" id="ExampleQuad"]
+material = SubResource("AccentMaterial")
+size = Vector2(4.12, 0.38)
+
+[sub_resource type="QuadMesh" id="SurroundQuad"]
+size = Vector2(1.82, 1.16)
+
+[sub_resource type="QuadMesh" id="SampleQuad"]
+material = SubResource("SampleGray")
+size = Vector2(0.61, 0.61)
+
+[node name="LectureProjection" type="Node3D"]
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ScreenQuad")
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 0.88, 0.004)
+text = "Цвет и фон"
+font_size = 57
+pixel_size = 0.00535
+outline_size = 0
+modulate = Color(0.09, 0.23, 0.23, 1)
+
+[node name="Body" type="Label3D" parent="."]
+position = Vector3(0, 0.02, 0.004)
+text = "Почему один и тот же цвет\nвыглядит по-разному?"
+font_size = 46
+pixel_size = 0.00555
+line_spacing = 3.0
+outline_size = 0
+modulate = Color(0.13, 0.20, 0.23, 1)
+
+[node name="Example" type="Node3D" parent="."]
+visible = false
+position = Vector3(0, -0.88, 0.003)
+
+[node name="Background" type="MeshInstance3D" parent="Example"]
+cast_shadow = 0
+mesh = SubResource("ExampleQuad")
+
+[node name="Text" type="Label3D" parent="Example"]
+position = Vector3(0, 0, 0.004)
+font_size = 39
+pixel_size = 0.0051
+outline_size = 0
+modulate = Color(0.09, 0.23, 0.23, 1)
+
+[node name="Illustrations" type="Node3D" parent="."]
+
+[node name="Ribbon" type="Sprite3D" parent="Illustrations"]
+visible = false
+position = Vector3(1.10, 0.025, 0.008)
+pixel_size = 0.0014
+texture = ExtResource("1_ribbon")
+
+[node name="Subpixels" type="Sprite3D" parent="Illustrations"]
+visible = false
+position = Vector3(1.10, 0.025, 0.008)
+pixel_size = 0.0023
+texture = ExtResource("2_subpixels")
+
+[node name="ColorDemo" type="Node3D" parent="."]
+visible = false
+
+[node name="LeftBackground" type="MeshInstance3D" parent="ColorDemo"]
+position = Vector3(-0.95, 0.04, 0.003)
+cast_shadow = 0
+material_override = SubResource("DarkSurround")
+mesh = SubResource("SurroundQuad")
+
+[node name="RightBackground" type="MeshInstance3D" parent="ColorDemo"]
+position = Vector3(0.95, 0.04, 0.003)
+cast_shadow = 0
+material_override = SubResource("LightSurround")
+mesh = SubResource("SurroundQuad")
+
+[node name="LeftSample" type="MeshInstance3D" parent="ColorDemo"]
+position = Vector3(-0.95, 0.04, 0.007)
+cast_shadow = 0
+mesh = SubResource("SampleQuad")
+
+[node name="RightSample" type="MeshInstance3D" parent="ColorDemo"]
+position = Vector3(0.95, 0.04, 0.007)
+cast_shadow = 0
+mesh = SubResource("SampleQuad")
+
+[node name="LeftText" type="Label3D" parent="ColorDemo"]
+visible = false
+position = Vector3(-0.95, 0.04, 0.007)
+text = "Текст"
+font_size = 62
+pixel_size = 0.0062
+outline_size = 0
+modulate = Color(0.2313725, 0.2313725, 0.2313725, 1)
+
+[node name="RightText" type="Label3D" parent="ColorDemo"]
+visible = false
+position = Vector3(0.95, 0.04, 0.007)
+text = "Текст"
+font_size = 62
+pixel_size = 0.0062
+outline_size = 0
+modulate = Color(0.2313725, 0.2313725, 0.2313725, 1)
+
+; Контраст WCAG 2.2 для текста #3B3B3B на фонах #262626 и #DEDEDE.
+[node name="LeftRatio" type="Label3D" parent="ColorDemo"]
+visible = false
+position = Vector3(-0.95, -0.33, 0.007)
+text = "1,35:1"
+font_size = 52
+pixel_size = 0.0046
+outline_size = 0
+modulate = Color(0.97, 0.97, 0.97, 1)
+
+[node name="RightRatio" type="Label3D" parent="ColorDemo"]
+visible = false
+position = Vector3(0.95, -0.33, 0.007)
+text = "8,33:1"
+font_size = 52
+pixel_size = 0.0046
+outline_size = 0
+modulate = Color(0.14, 0.14, 0.14, 1)
