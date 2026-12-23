@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_notebook.tscn" id="8_notebook"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_teacher.tscn" id="9_teacher"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_projection.tscn" id="10_projection"]
+[ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_quiz.tscn" id="11_quiz"]
 
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_row.tscn" id="1_row"]
 
@@ -322,6 +323,17 @@ environment = SubResource("Environment_hall")
 
 [node name="Furniture" type="Node3D" parent="."]
 
+
+[node name="QuizScreen" parent="." instance=ExtResource("6_screen")]
+position = Vector3(0, 1.45, -3.8)
+visible = false
+enabled = false
+screen_size = Vector2(0.78, 0.468)
+collision_layer = 4194304
+scene = ExtResource("11_quiz")
+viewport_size = Vector2(800, 480)
+input_keyboard = false
+unshaded = true
 
 [node name="TeacherZone" type="Node3D" parent="."]
 
@@ -639,6 +651,7 @@ position = Vector3(4.06, 0, -4.8)
 seating_path = NodePath("../../../Seating")
 board_path = NodePath("../../LectureCaption")
 projection_path = NodePath("../../ScreenPlaceholder/LectureProjection")
+quiz_screen_path = NodePath("../../../QuizScreen")
 
 [node name="LectureTitle" type="Label3D" parent="TeacherZone"]
 position = Vector3(-2.55, 2.93, -5.90)

@@ -1,6 +1,10 @@
 extends StaticBody3D
 ## Синхронизирует озвучку преподавателя, слайды проектора и конспект на доске.
 
+const Quiz = preload("res://scripts/lecture_hall/lecture_quiz.gd")
+const KNOWLEDGE_PER_ANSWER := 2
+const LECTURE_ENERGY_COST := 3
+
 const LESSON: Array[Dictionary] = [
 	{
 		"title": "Какой квадрат светлее?",
@@ -16,6 +20,11 @@ const LESSON: Array[Dictionary] = [
 		"board": "Снимки через фильтры\nКрасный, зелёный, синий\nСвет складывается",
 		"illustration": "Ribbon",
 		"narration": preload("res://scenes/locations/lecture_hall/audio/slide_02.wav"),
+		"question": {
+			"prompt": "Кто сфотографировал клетчатую ленту для опыта Максвелла?",
+			"answers": ["Исаак Ньютон", "Томас Саттон", "Джеймс Клерк Максвелл"],
+			"correct": 1,
+		},
 	},
 	{
 		"title": "Как экран создаёт цвет",
@@ -24,6 +33,11 @@ const LESSON: Array[Dictionary] = [
 		"board": "Red · Green · Blue\nНа экране — субпиксели\nСвет складывается",
 		"illustration": "Subpixels",
 		"narration": preload("res://scenes/locations/lecture_hall/audio/slide_03.wav"),
+		"question": {
+			"prompt": "Какой цвет даёт красный свет, если добавить зелёный?",
+			"answers": ["Белый", "Жёлтый", "Синий"],
+			"correct": 1,
+		},
 	},
 	{
 		"title": "Где используют RGB?",
@@ -45,6 +59,11 @@ const LESSON: Array[Dictionary] = [
 		"example": "Для серого #808080 яркость L ≈ 0,216",
 		"board": "Шаг 2. Считаем яркость\n0 — чёрный, 1 — белый\nВклад зелёного больше",
 		"narration": preload("res://scenes/locations/lecture_hall/audio/slide_06.wav"),
+		"question": {
+			"prompt": "Какой канал даёт самый большой вклад в относительную яркость?",
+			"answers": ["Красный", "Синий", "Зелёный"],
+			"correct": 2,
+		},
 	},
 	{
 		"title": "Как посчитать контраст?",
@@ -52,6 +71,11 @@ const LESSON: Array[Dictionary] = [
 		"example": "Чёрный и белый дают 21:1",
 		"board": "Шаг 3. Контраст K\nОдинаковая яркость → 1:1\nЧёрный и белый → 21:1",
 		"narration": preload("res://scenes/locations/lecture_hall/audio/slide_07.wav"),
+		"question": {
+			"prompt": "Какой коэффициент контраста у чёрного и белого?",
+			"answers": ["1:1", "4,5:1", "21:1"],
+			"correct": 2,
+		},
 	},
 	{
 		"title": "Зачем нужен WCAG?",
@@ -67,12 +91,18 @@ const LESSON: Array[Dictionary] = [
 		"text_demo": true,
 		"contrast_results": true,
 		"narration": preload("res://scenes/locations/lecture_hall/audio/slide_09.wav"),
+		"question": {
+			"prompt": "Какой минимальный контраст нужен для обычного текста по WCAG AA?",
+			"answers": ["4,5:1", "1:1", "3:1"],
+			"correct": 0,
+		},
 	},
 ]
 
 @export var seating_path: NodePath
 @export var board_path: NodePath
 @export var projection_path: NodePath
+@export var quiz_screen_path: NodePath
 
 @onready var _narration: AudioStreamPlayer3D = $Head/Mouth/Narration
 @onready var _arm: Node3D = $GestureArm
@@ -80,18 +110,26 @@ const LESSON: Array[Dictionary] = [
 
 var _board: Label3D
 var _projection: Node3D
+var _quiz_screen: XRToolsViewport2DIn3D
+var _quiz: Quiz
 var _topic_index: int = -1
 var _gesture: Tween
+var _correct_answers := 0
+var _questions_shown := 0
 
 
 func _ready() -> void:
-	if seating_path.is_empty() or board_path.is_empty() or projection_path.is_empty():
+	if seating_path.is_empty() or board_path.is_empty() or projection_path.is_empty() or quiz_screen_path.is_empty():
 		return
 	var seating: Node = get_node(seating_path)
 	_board = get_node(board_path) as Label3D
 	_projection = get_node(projection_path) as Node3D
+	_quiz_screen = get_node(quiz_screen_path) as XRToolsViewport2DIn3D
+	_quiz = _quiz_screen.get_scene_instance() as Quiz
 	seating.seat_occupied.connect(_on_seat_occupied)
-	_narration.finished.connect(_advance_lesson)
+	_narration.finished.connect(_on_narration_finished)
+	_quiz.answered.connect(_on_answered)
+	_quiz.finished.connect(_on_quiz_finished)
 
 
 func _on_seat_occupied(_chair: Node3D) -> void:
@@ -99,15 +137,60 @@ func _on_seat_occupied(_chair: Node3D) -> void:
 		_advance_lesson()
 
 
+func _on_narration_finished() -> void:
+	var question: Dictionary = LESSON[_topic_index].get("question", {})
+	if question.is_empty():
+		_advance_lesson()
+		return
+	_questions_shown += 1
+	var camera := get_viewport().get_camera_3d()
+	if camera:
+		var forward := -camera.global_basis.z
+		forward.y = 0.0
+		if forward.length_squared() < 0.001:
+			forward = Vector3.FORWARD
+		forward = forward.normalized()
+		_quiz_screen.global_basis = Basis.looking_at(forward)
+		_quiz_screen.global_position = camera.global_position + forward * 0.98 - Vector3.UP * 0.13
+	_quiz_screen.show()
+	_quiz_screen.enabled = true
+	_quiz.show_question(question)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not is_instance_valid(_quiz_screen) or not _quiz_screen.visible:
+		return
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	var answer := int(event.physical_keycode) - KEY_1
+	if answer >= 0 and answer < 3:
+		get_viewport().set_input_as_handled()
+		_quiz.submit_answer(answer)
+
+
+func _on_answered(correct: bool) -> void:
+	if correct:
+		_correct_answers += 1
+		GameStateManager.change_stat(&"knowledge", KNOWLEDGE_PER_ANSWER)
+
+
+func _on_quiz_finished() -> void:
+	_quiz_screen.enabled = false
+	_quiz_screen.hide()
+	_advance_lesson()
+
+
 func _advance_lesson() -> void:
 	if _topic_index >= LESSON.size():
 		return
 	_topic_index += 1
 	if _topic_index == LESSON.size():
+		GameStateManager.change_stat(&"energy", -LECTURE_ENERGY_COST)
 		_show_topic({
 			"title": "Цвет в интерфейсе",
 			"body": "Если буквы сливаются с фоном,\nизмени цвет текста или фона.\nЗатем проверь контраст снова.",
 			"board": "Из RGB получаем L\nИз L считаем контраст\nСверяем K с порогом AA",
+			"example": "Верных ответов: %d из %d" % [_correct_answers, _questions_shown],
 		})
 		_rest_pose()
 		return
