@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_teacher.tscn" id="9_teacher"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_projection.tscn" id="10_projection"]
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_quiz.tscn" id="11_quiz"]
+[ext_resource type="Script" path="res://scripts/objects/location_exit.gd" id="12_exit"]
 
 [ext_resource type="PackedScene" path="res://scenes/locations/lecture_hall/lecture_row.tscn" id="1_row"]
 
@@ -81,6 +82,9 @@ size = Vector3(1.36, 2.25, 0.09)
 
 [sub_resource type="BoxShape3D" id="Shape_ClosedDoorPlaceholder"]
 size = Vector3(1.36, 2.25, 0.09)
+
+[sub_resource type="BoxShape3D" id="Shape_ExitTrigger"]
+size = Vector3(1.1, 2.0, 0.18)
 
 [sub_resource type="BoxMesh" id="Mesh_DoorFrameSide"]
 material = SubResource("Mat_Frame")
@@ -650,6 +654,7 @@ position = Vector3(4.06, 0, -4.8)
 [node name="Teacher" parent="TeacherZone/TeacherPosition" instance=ExtResource("9_teacher")]
 seating_path = NodePath("../../../Seating")
 board_path = NodePath("../../LectureCaption")
+board_title_path = NodePath("../../LectureTitle")
 projection_path = NodePath("../../ScreenPlaceholder/LectureProjection")
 quiz_screen_path = NodePath("../../../QuizScreen")
 
@@ -732,7 +737,16 @@ shadow_enabled = false
 [node name="Spawn_Default" type="Marker3D" parent="."]
 position = Vector3(0, 0.6, 5.25)
 
+[node name="LectureExit" type="Area3D" parent="." groups=["exit_point"]]
+position = Vector3(0, 1.55, 5.83)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("12_exit")
+target_location = &"campus"
+fallback_location = &"test_room"
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LectureExit"]
+shape = SubResource("Shape_ExitTrigger")
 
 [node name="WallFinish" type="Node3D" parent="."]
 
@@ -1088,5 +1102,7 @@ unshaded = true
 material = SubResource("StandPromptMaterial")
 
 [node name="Notebook" parent="." instance=ExtResource("8_notebook")]
+
+[connection signal="body_entered" from="LectureExit" to="LectureExit" method="_on_body_entered"]
 
 

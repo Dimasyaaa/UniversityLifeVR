@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/lecture_hall/lecture_teacher.gd" id="1_teacher"]
+[ext_resource type="AudioStream" path="res://assets/audio/ui/notification.wav" id="2_bell"]
 
 [sub_resource type="StandardMaterial3D" id="Jacket"]
 albedo_color = Color(0.19, 0.28, 0.32, 1)
@@ -183,6 +184,14 @@ height = 1.75
 
 [node name="LectureTeacher" type="StaticBody3D"]
 script = ExtResource("1_teacher")
+
+[node name="EndBell" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.5, 3.2, -0.7)
+stream = ExtResource("2_bell")
+volume_db = -5.0
+pitch_scale = 0.8
+unit_size = 9.0
+max_db = -5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.875, 0)

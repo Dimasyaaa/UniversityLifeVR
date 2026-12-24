@@ -101,14 +101,17 @@ const LESSON: Array[Dictionary] = [
 
 @export var seating_path: NodePath
 @export var board_path: NodePath
+@export var board_title_path: NodePath
 @export var projection_path: NodePath
 @export var quiz_screen_path: NodePath
 
 @onready var _narration: AudioStreamPlayer3D = $Head/Mouth/Narration
+@onready var _end_bell: AudioStreamPlayer3D = $EndBell
 @onready var _arm: Node3D = $GestureArm
 @onready var _head: Node3D = $Head
 
 var _board: Label3D
+var _board_title: Label3D
 var _projection: Node3D
 var _quiz_screen: XRToolsViewport2DIn3D
 var _quiz: Quiz
@@ -123,6 +126,7 @@ func _ready() -> void:
 		return
 	var seating: Node = get_node(seating_path)
 	_board = get_node(board_path) as Label3D
+	_board_title = get_node_or_null(board_title_path) as Label3D
 	_projection = get_node(projection_path) as Node3D
 	_quiz_screen = get_node(quiz_screen_path) as XRToolsViewport2DIn3D
 	_quiz = _quiz_screen.get_scene_instance() as Quiz
@@ -186,12 +190,11 @@ func _advance_lesson() -> void:
 	_topic_index += 1
 	if _topic_index == LESSON.size():
 		GameStateManager.change_stat(&"energy", -LECTURE_ENERGY_COST)
-		_show_topic({
-			"title": "Цвет в интерфейсе",
-			"body": "Если буквы сливаются с фоном,\nизмени цвет текста или фона.\nЗатем проверь контраст снова.",
-			"board": "Из RGB получаем L\nИз L считаем контраст\nСверяем K с порогом AA",
-			"example": "Верных ответов: %d из %d" % [_correct_answers, _questions_shown],
-		})
+		_projection.hide()
+		if _board_title:
+			_board_title.text = "ПЕРЕРЫВ"
+		_board.text = "Верных ответов: %d из %d\nВыход через дверь" % [_correct_answers, _questions_shown]
+		_end_bell.play()
 		_rest_pose()
 		return
 	var topic: Dictionary = LESSON[_topic_index]
