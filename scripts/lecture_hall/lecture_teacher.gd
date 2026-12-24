@@ -4,6 +4,9 @@ extends StaticBody3D
 const Quiz = preload("res://scripts/lecture_hall/lecture_quiz.gd")
 const KNOWLEDGE_PER_ANSWER := 2
 const LECTURE_ENERGY_COST := 3
+const ATTENTION_QUEST := &"lecture_attention"
+const ATTENTION_PASS_EVENT := &"lecture_attention_passed"
+const ATTENTION_MIN_CORRECT := 3
 
 const LESSON: Array[Dictionary] = [
 	{
@@ -138,6 +141,7 @@ func _ready() -> void:
 
 func _on_seat_occupied(_chair: Node3D) -> void:
 	if _topic_index < 0:
+		QuestManager.give_quest(ATTENTION_QUEST)
 		_advance_lesson()
 
 
@@ -196,6 +200,8 @@ func _advance_lesson() -> void:
 		_board.text = "Верных ответов: %d из %d\nВыход через дверь" % [_correct_answers, _questions_shown]
 		_end_bell.play()
 		_rest_pose()
+		if _correct_answers >= ATTENTION_MIN_CORRECT:
+			QuestManager.notify_event(ATTENTION_PASS_EVENT)
 		return
 	var topic: Dictionary = LESSON[_topic_index]
 	_show_topic(topic)
